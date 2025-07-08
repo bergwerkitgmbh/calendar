@@ -25,7 +25,7 @@ $app['proxies'] = [];
 $app['db.options'] = [
         'user' => 'root',
         'password' => '',
-        'path' => '/root/database/agendav.sqlite',
+        'path' => '/var/www/database/agendav.sqlite',
         'driver' => 'pdo_sqlite'
 ];
 

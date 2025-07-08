@@ -25,8 +25,29 @@ services:
       DAVICAL_ADMIN_PASS: 'admin'
 
   # Apache2 web server hosting AgenDAV
-
   agendav:
     build: ./docker/agendav/
     ports:
       - "8081:80"
+
+  #Mailserver for SMTP and IMAP
+  postfix:
+    build: ./docker/smtp/
+    volumes:
+      - type: volume
+        source: mail
+        target: /mail
+    ports:
+      - "25:25"
+
+  dovecot:
+    build: ./docker/imap
+    volumes:
+      - type: volume
+        source: mail
+        target: /mail
+    ports:
+      - "143:143"
+
+volumes:
+  mail:
