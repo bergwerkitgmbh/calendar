@@ -721,7 +721,7 @@ $c->trust_x_forwarded = true;
 */
 $c->authenticate_hook['call'] = 'IMAP_PAM_check';
 $c->authenticate_hook['config'] =  array(
-  'imap_url' => '{localhost:31143/imap/}',
+  'imap_url' => '{imap:143/imap/notls}INBOX',
   'email_base' => 'example.com'
 );
 include('drivers_imap_pam.php');

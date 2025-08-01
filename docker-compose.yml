@@ -10,7 +10,7 @@ services:
 
   # Apache2 web server hosting DAViCal
   davical:
-    image: fintechstudios/davical
+    build: docker/davical
     ports:
       - '8081:80'
     depends_on:
