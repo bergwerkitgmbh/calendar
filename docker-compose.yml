@@ -31,7 +31,7 @@ services:
       - "8080:80"
 
   #Mailserver for SMTP and IMAP
-  postfix:
+  smtp:
     build: ./docker/smtp/
     volumes:
       - type: volume
@@ -40,14 +40,24 @@ services:
     ports:
       - "25:25"
 
-  dovecot:
+  imap:
     build: ./docker/imap
     volumes:
       - type: volume
         source: mail
         target: /mail
+    expose:
+      - 143
     ports:
       - "143:143"
+
+  mail_client:
+    build: docker/mail_client
+    ports:
+      - "8082:80"
+    environment:
+        ROUNDCUBEMAIL_DEFAULT_HOST: 'imap'
+        ROUNDCUBEMAIL_SMTP_SERVER: 'smtp'
 
 volumes:
   mail:
