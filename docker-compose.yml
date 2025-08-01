@@ -12,7 +12,7 @@ services:
   davical:
     image: fintechstudios/davical
     ports:
-      - '4080:80'
+      - '8081:80'
     depends_on:
       - postgres
     environment:
@@ -28,7 +28,7 @@ services:
   agendav:
     build: ./docker/agendav/
     ports:
-      - "8081:80"
+      - "8080:80"
 
   #Mailserver for SMTP and IMAP
   postfix:
