@@ -4,7 +4,7 @@ mkdir database
 touch database/agendav.sqlite
 chown -R www-data:www-data database/
 
-cd /var/www/agendav-2.6.0/
+cd /var/www/html/
 chown -R www-data:www-data web/
 chmod -R 755 web/var/
 

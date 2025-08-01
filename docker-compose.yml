@@ -29,6 +29,9 @@ services:
     build: ./docker/agendav/
     ports:
       - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/agendav/settings.php:/var/www/html/web/config/settings.php
 
   #Mailserver for SMTP and IMAP
   smtp:
