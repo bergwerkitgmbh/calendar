@@ -2,7 +2,7 @@ FROM debian:latest
 
 WORKDIR /var/www/
 
-RUN apt-get update -y && apt-get upgrade -y && apt-get install -y php && apt-get install -y php-sqlite3 && apt-get install -y apache2
+RUN apt-get update -y && apt-get upgrade -y && apt-get install -y apache2 php php-sqlite3 php-ctype php-curl php-mbstring php-mcrypt php-tokenizer php-xml php-xmlreader php-xmlwriter
 
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
 EXPOSE 80

@@ -45,7 +45,7 @@ $app['caldav.baseurl'] = 'http://davical/';
 $app['caldav.authmethod'] = 'basic';
 
 // Whether to show public CalDAV urls
-$app['caldav.publicurls'] = true;
+$app['caldav.publicurls'] = false;
 
 // Connection timeout for CalDAV requests (default: wait forever)
 $app['caldav.connect.timeout'] = 0;
@@ -54,7 +54,7 @@ $app['caldav.connect.timeout'] = 0;
 $app['caldav.response.timeout'] = 0;
 
 // Whether to verify the SSL certificate (default: true)
-$app['caldav.certificate.verify'] = true;
+$app['caldav.certificate.verify'] = false;
 
 // Email attribute name
 $app['principal.email.attribute'] = '{DAV:}email';
