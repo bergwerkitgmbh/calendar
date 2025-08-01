@@ -39,16 +39,13 @@ $app['log.path'] = __DIR__.'/../var/log/';
 $app['log.level'] = 'INFO';
 
 // Base URL
-$app['caldav.baseurl'] = 'http://localhost:4080/';
+$app['caldav.baseurl'] = 'http://davical/';
 
 // Authentication method required by CalDAV server (basic or digest)
 $app['caldav.authmethod'] = 'basic';
 
 // Whether to show public CalDAV urls
 $app['caldav.publicurls'] = true;
-
-// Whether to show public CalDAV urls
-$app['caldav.baseurl.public'] = 'https://caldav.server.com';
 
 // Connection timeout for CalDAV requests (default: wait forever)
 $app['caldav.connect.timeout'] = 0;
