@@ -25,9 +25,10 @@ RUN apt-get install -y \
         php7.2-tokenizer \
         php7.2-xml \
         php7.2-xmlreader \
-        php7.2-xmlwriter \
-        composer
+        php7.2-xmlwriter
 
+RUN apt-get install -y git
+COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 WORKDIR /var/www/
 
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
