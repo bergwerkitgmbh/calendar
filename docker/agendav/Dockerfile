@@ -1,6 +1,6 @@
 FROM debian:latest
 
-# Install prerequisites and add PHP repository
+# Install prerequisites and add PHP 7.2 repository
 RUN apt-get update -y && \
     apt-get install -y \
         curl \
@@ -8,6 +8,7 @@ RUN apt-get update -y && \
         gnupg2 \
         ca-certificates \
         lsb-release \
+        git \
         apt-transport-https && \
     wget -qO- https://packages.sury.org/php/apt.gpg | apt-key add - && \
     echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/php.list && \
@@ -27,16 +28,17 @@ RUN apt-get install -y \
         php7.2-xmlreader \
         php7.2-xmlwriter
 
-RUN apt-get install -y git
+# Install composer
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
-WORKDIR /var/www/
 
+# Copy Configs and Init Script
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
-
-EXPOSE 80
-
 COPY settings.php /var/www/agendav-2.6.0/web/config/settings.php
 COPY init.sh /var/www/init.sh
 RUN chmod u+x /var/www/init.sh
+
+WORKDIR /var/www/
+EXPOSE 80
+
 RUN a2enmod rewrite
 ENTRYPOINT [ "/var/www/init.sh" ]
