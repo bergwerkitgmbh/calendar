@@ -1,7 +1,7 @@
 #!/bin/sh
 
 set -e
-mkdir database
+mkdir -p database
 touch database/agendav.sqlite
 chown -R www-data:www-data database/
 
