@@ -72,3 +72,77 @@ choose to prioritize stability and compatibility over new features for now.
 ## Contribution
 
 [Contributions](./CONTRIBUTING.md) are welcome!
+
+
+# AgenDAV Routes:
+
+hurl download:
+
+https://hurl.dev/docs/installation.html
+
+Total Routes: **18**
+
+---
+
+## Authentication Routes
+| Name            | Path       | Methods | Controller                                            |
+|-----------------|------------|---------|-------------------------------------------------------|
+| login           | /login     | GET     | \AgenDAV\Controller\Authentication::loginAction       |
+| POST_login      | /login     | POST    | \AgenDAV\Controller\Authentication::loginAction       |
+| logout          | /logout    | GET     | \AgenDAV\Controller\Authentication::logoutAction      |
+
+---
+
+## User Preferences
+| Name                 | Path            | Methods | Controller                                                     |
+|----------------------|-----------------|---------|----------------------------------------------------------------|
+| preferences          | /preferences    | GET     | \AgenDAV\Controller\Preferences::indexAction                   |
+| preferences.save     | /preferences    | POST    | \AgenDAV\Controller\Preferences::saveAction                    |
+
+---
+
+## Calendar Management
+| Name             | Path                  | Methods | Controller                                                              |
+|------------------|-----------------------|---------|-------------------------------------------------------------------------|
+| calendars.list   | /calendars            | GET     | \AgenDAV\Controller\Calendars\Listing::doAction                         |
+| calendar.create  | /calendars            | POST    | \AgenDAV\Controller\Calendars\Create::doAction                          |
+| calendar.delete  | /calendars/delete     | POST    | \AgenDAV\Controller\Calendars\Delete::doAction                          |
+| calendar.save    | /calendars/save       | POST    | \AgenDAV\Controller\Calendars\Save::doAction                            |
+
+---
+
+## Event Management
+| Name             | Path                  | Methods | Controller                                                               |
+|------------------|-----------------------|---------|--------------------------------------------------------------------------|
+| events.list      | /events               | GET     | \AgenDAV\Controller\Event\Listing::doAction                              |
+| event.getBase    | /eventbase            | GET     | \AgenDAV\Controller\Event\GetBase::doAction                              |
+| event.drop       | /events/drop          | POST    | \AgenDAV\Controller\Event\Drop::doAction                                 |
+| event.resize     | /events/resize        | POST    | \AgenDAV\Controller\Event\Resize::doAction                               |
+| event.delete     | /events/delete        | POST    | \AgenDAV\Controller\Event\Delete::doAction                               |
+| event.save       | /events/save          | POST    | \AgenDAV\Controller\Event\Save::doAction                                 |
+
+---
+
+## Principals Search
+| Name                | Path        | Methods | Controller                                   |
+|---------------------|-------------|---------|----------------------------------------------|
+| principals.search   | /principals | GET     | \AgenDAV\Controller\Principals::search       |
+
+---
+
+## JavaScript Settings
+| Name          | Path         | Methods | Controller                                            |
+|--------------|--------------|---------|--------------------------------------------------------|
+| settings.js  | /jssettings  | GET     | \AgenDAV\Controller\JavaScriptCode::settingsAction     |
+
+---
+
+## Utility
+| Name             | Path        | Methods | Controller |
+|------------------|-------------|---------|------------|
+| GET_keepalive    | /keepalive  | GET     | {}         |
+
+---
+
+**Environment:** Production  
+**Debug Mode:** Disabled
