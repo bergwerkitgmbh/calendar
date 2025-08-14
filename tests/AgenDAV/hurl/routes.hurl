@@ -21,22 +21,6 @@ HTTP 302
 GET http://127.0.0.1:8080/preferences
 HTTP 200
 
-# post preferences
-#POST http://127.0.0.1:8080/preferences
-#[Form]
-#_token: {{csrf}}
-#language: de_DE
-#date_format: ymd
-#time_format: 24
-#weekstart: 1
-#timezone: Europe/Madrid
-#default_calendar: /caldav.php/user/calendar/
-#default_view: month
-#show_week_nb: false
-#show_now_indicator: true
-#list_days: 7
-#HTTP 500
-
 # create a test calendar
 POST http://127.0.0.1:8080/calendars
 [Form]
@@ -157,10 +141,26 @@ _token: {{csrf}}
 calendar: {{c_path}}
 HTTP 200
 
+GET	http://127.0.0.1:8080/preferences
+HTTP 200
 
+POST http://127.0.0.1:8080/preferences
+[Form]
+_token: {{csrf}}
+language: de_DE
+date_format: ymd
+time_format: 24
+weekstart: 1
+timezone: Europe/Madrid
+default_calendar: \/caldav.php\/user\/calendar\/
+default_view: month
+show_week_nb: false
+show_now_indicator: true
+list_days: 7
+HTTP 302
 
-
-
+GET http://127.0.0.1:8080/jssettings
+HTTP 200
 
 
 # logout
