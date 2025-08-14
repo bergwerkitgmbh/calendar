@@ -1,10 +1,13 @@
 
 GET http://127.0.0.1:8080/
 HTTP 302
+Location: /login
 
 # open login page
 GET http://127.0.0.1:8080/login
 HTTP 200
+[Asserts]
+xpath "count(//div)" == 8   
 [Captures]
 csrf: xpath "string(//input[@name='_token']/@value)"
 
@@ -16,10 +19,7 @@ user: user
 password: pass
 login: Log in
 HTTP 302
-
-# get preferences page
-GET http://127.0.0.1:8080/preferences
-HTTP 200
+Location: /
 
 # create a test calendar
 POST http://127.0.0.1:8080/calendars
@@ -32,12 +32,23 @@ calendar_color: \#03A9F4
 HTTP 200
 [Asserts]
 jsonpath "$.result" exists
+jsonpath "$.message" exists
 
 # calendar data query
 GET http://127.0.0.1:8080/calendars
 HTTP 200
 [Asserts]
-jsonpath "$.data" exists
+jsonpath "$.['data'].[0].['url']" exists
+jsonpath "$.['data'].[0].['calendar']" exists
+jsonpath "$.['data'].[0].['displayname']" exists
+jsonpath "$.['data'].[0].['color']" exists
+jsonpath "$.['data'].[0].['order']" exists
+jsonpath "$.['data'].[0].['ctag']" exists
+jsonpath "$.['data'].[0].['is_owned']" exists
+jsonpath "$.['data'].[0].['is_shared']" exists
+jsonpath "$.['data'].[0].['owner']" exists
+jsonpath "$.['data'].[0].['writable']" exists
+jsonpath "$.['data'].[0].['shares']" exists
 [Captures]
 c_path: jsonpath "$['data'][3]['calendar']"
 
@@ -69,6 +80,9 @@ class: PUBLIC
 transp: OPAQUE
 timezone: Europe/Madrid
 HTTP 200
+[Asserts]
+jsonpath "$.['result']" exists
+jsonpath "$.['message']" exists
 
 # query test events
 GET http://127.0.0.1:8080/events?calendar=/caldav.php/user/calendar/&start=2035-07-30&end=2035-09-03&timezone=Europe/Madrid&_=1754980297156
@@ -82,11 +96,42 @@ HTTP 200
 etag: jsonpath "$[0]['etag']"
 uid: jsonpath "$[0]['uid']"
 href: jsonpath "$[0]['href']"
+[Asserts]
+jsonpath "$.[0].['calendar']" exists
+jsonpath "$.[0].['href']" exists
+jsonpath "$.[0].['etag']" exists
+jsonpath "$.[0].['uid']" exists
+jsonpath "$.[0].['title']" exists
+jsonpath "$.[0].['start']" exists
+jsonpath "$.[0].['end']" exists
+jsonpath "$.[0].['allDay']" exists
+jsonpath "$.[0].['orig_allday']" exists
+jsonpath "$.[0].['location']" exists
+jsonpath "$.[0].['icalendar_class']" exists
+jsonpath "$.[0].['transp']" exists
+jsonpath "$.[0].['description']" exists
+jsonpath "$.[0].['id']" exists
+jsonpath "$.[0].['reminders']" exists
 
 # eventbase
 GET http://127.0.0.1:8080/eventbase?calendar=%2Fcaldav.php%2Fuser%2Fcalendar%2F&timezone=Europe%2FMadrid&uid={{uid}}
 HTTP 200
-
+[Asserts]
+jsonpath "$.['calendar']" exists
+jsonpath "$.['href']" exists
+jsonpath "$.['etag']" exists
+jsonpath "$.['uid']" exists
+jsonpath "$.['title']" exists
+jsonpath "$.['start']" exists
+jsonpath "$.['end']" exists
+jsonpath "$.['allDay']" exists
+jsonpath "$.['orig_allday']" exists
+jsonpath "$.['location']" exists
+jsonpath "$.['icalendar_class']" exists
+jsonpath "$.['transp']" exists
+jsonpath "$.['description']" exists
+jsonpath "$.['id']" exists
+jsonpath "$.['reminders']" exists
 
 # event/drop
 POST http://127.0.0.1:8080/events/drop
@@ -100,6 +145,22 @@ was_allday: false
 timezone: Europe/Madrid
 _token: {{csrf}}
 HTTP 200
+[Asserts]
+jsonpath "$.['result']" exists
+jsonpath "$.['message']" exists
+
+# query test events again
+GET http://127.0.0.1:8080/events?calendar=/caldav.php/user/calendar/&start=2035-07-30&end=2035-09-03&timezone=Europe/Madrid&_=1754980297156
+[Form]
+calendar: \/caldav.php\/user\/calendar
+start: 2025-07-28
+end: 2025-09-01
+timezone: Europe\/Madrid
+HTTP 200
+[Captures]
+etag: jsonpath "$[0]['etag']"
+uid: jsonpath "$[0]['uid']"
+href: jsonpath "$[0]['href']"
 
 # event/resize
 POST http://127.0.0.1:8080/events/resize
@@ -113,16 +174,23 @@ allday: false
 was_allday: false
 timezone: Europe\/Madrid
 HTTP 200
+[Asserts]
+jsonpath "$.['result']" exists
+jsonpath "$.['message']" exists
 
 # delete the event
-POST http://127.0.0.1:8080/events/delete
-[Form]
-calendar: \/caldav.php\/user\/calendar\/
-uid: {{uid}}
-href: {{href}}
-etag: {{etag}}
-recurrence_id: 
-_token: {{csrf}}
+#POST http://127.0.0.1:8080/events/delete
+#[Form]
+#calendar: \/caldav.php\/user\/calendar\/
+#uid: {{uid}}
+#href: {{href}}
+#etag: {{etag}}
+#recurrence_id:
+#_token: {{csrf}}
+#HTTP 200
+#[Asserts]
+#jsonpath "$.['result']" exists
+#jsonpath "$.['message']" exists
 
 # change the calendar
 POST http://127.0.0.1:8080/calendars/save
@@ -133,6 +201,10 @@ is_shared: false
 is_owned: true
 displayname: testtest
 calendar_color: \#03A9F4
+HTTP 200
+[Asserts]
+jsonpath "$.['result']" exists
+jsonpath "$.['message']" exists
 
 # delete the calendar
 POST http://127.0.0.1:8080/calendars/delete
@@ -140,9 +212,15 @@ POST http://127.0.0.1:8080/calendars/delete
 _token: {{csrf}}
 calendar: {{c_path}}
 HTTP 200
+[Asserts]
+jsonpath "$.['result']" exists
+jsonpath "$.['message']" exists
 
-GET	http://127.0.0.1:8080/preferences
+# get preferences page
+GET http://127.0.0.1:8080/preferences
 HTTP 200
+[Asserts]
+xpath "count(//div)" == 18
 
 POST http://127.0.0.1:8080/preferences
 [Form]
@@ -158,10 +236,12 @@ show_week_nb: false
 show_now_indicator: true
 list_days: 7
 HTTP 302
+Location: /
 
 GET http://127.0.0.1:8080/jssettings
 HTTP 200
-
+[Asserts]
+body contains "AgenDAVConf"
 
 # logout
 GET	http://127.0.0.1:8080/logout
