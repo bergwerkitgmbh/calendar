@@ -23,10 +23,12 @@ $app['proxies'] = [];
 
 // Database settings
 $app['db.options'] = [
-        'user' => 'root',
-        'password' => '',
-        'path' => '/var/www/database/agendav.sqlite',
-        'driver' => 'pdo_sqlite'
+    'dbname' => 'db',
+    'user' => 'db',
+    'password' => 'db',
+    'host' => 'db',
+    'port' => 3306,
+    'driver' => 'pdo_mysql',
 ];
 
 // CSRF secret

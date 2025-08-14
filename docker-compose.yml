@@ -28,12 +28,37 @@ services:
   agendav:
     build: ./docker/agendav/
     ports:
-      - "8080:80"
+      - '8080:80'
+    depends_on:
+      db:
+        condition: service_healthy
     volumes:
       - .:/var/www/html
       - ./docker/agendav/settings.php:/var/www/html/web/config/settings.php
 
-  #Mailserver for SMTP and IMAP
+  # DB for agendav
+  db:
+    image: mariadb:11.8.2
+    command: '--default-authentication-plugin=mysql_native_password'
+    volumes:
+      - ./docker/agendav/db:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=db
+      - MYSQL_USER=db
+      - MYSQL_PASSWORD=db
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    expose:
+      - '3306'
+    ports:
+      - '3306:3306'
+
+  # Mailserver for SMTP and IMAP
   smtp:
     build: ./docker/smtp/
     volumes:
@@ -41,7 +66,7 @@ services:
         source: mail
         target: /mail
     ports:
-      - "25:25"
+      - '25:25'
 
   imap:
     build: ./docker/imap
@@ -50,14 +75,14 @@ services:
         source: mail
         target: /mail
     expose:
-      - 143
+      - '143'
     ports:
-      - "143:143"
+      - '143:143'
 
   mail_client:
     build: docker/mail_client
     ports:
-      - "8082:80"
+      - '8082:80'
     environment:
         ROUNDCUBEMAIL_DEFAULT_HOST: 'imap'
         ROUNDCUBEMAIL_SMTP_SERVER: 'smtp'

@@ -1,4 +1,4 @@
-FROM debian:latest
+FROM debian:bookworm
 
 # Install prerequisites and add PHP 7.2 repository
 RUN apt-get update -y && \
@@ -26,7 +26,9 @@ RUN apt-get install -y \
         php7.2-tokenizer \
         php7.2-xml \
         php7.2-xmlreader \
-        php7.2-xmlwriter
+        php7.2-xmlwriter \
+        php7.2-pdo \
+        php7.2-mysql
 
 # Install composer
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
