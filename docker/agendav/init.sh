@@ -1,9 +1,6 @@
 #!/bin/sh
 
 set -e
-mkdir -p database
-touch database/agendav.sqlite
-chown -R www-data:www-data database/
 
 cd /var/www/html/
 chown -R www-data:www-data web/
