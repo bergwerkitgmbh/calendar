@@ -149,18 +149,7 @@ HTTP 200
 jsonpath "$.['result']" exists
 jsonpath "$.['message']" exists
 
-# query test events again
-GET http://127.0.0.1:8080/events?calendar=/caldav.php/user/calendar/&start=2035-07-30&end=2035-09-03&timezone=Europe/Madrid&_=1754980297156
-[Form]
-calendar: \/caldav.php\/user\/calendar
-start: 2025-07-28
-end: 2025-09-01
-timezone: Europe\/Madrid
-HTTP 200
-[Captures]
-etag: jsonpath "$[0]['etag']"
-uid: jsonpath "$[0]['uid']"
-href: jsonpath "$[0]['href']"
+
 
 # event/resize
 POST http://127.0.0.1:8080/events/resize
@@ -178,19 +167,28 @@ HTTP 200
 jsonpath "$.['result']" exists
 jsonpath "$.['message']" exists
 
+# query test events again
+GET http://127.0.0.1:8080/events?calendar=/caldav.php/user/calendar/&start=2035-07-30&end=2035-09-03&timezone=Europe/Madrid&_=1755244483495
+HTTP 200
+[Captures]
+etag2: jsonpath "$[0]['etag']"
+uid2: jsonpath "$[0]['uid']"
+href2: jsonpath "$[0]['href']"
+calendar2: jsonpath "$[0]['calendar']"
+
 # delete the event
-#POST http://127.0.0.1:8080/events/delete
-#[Form]
-#calendar: \/caldav.php\/user\/calendar\/
-#uid: {{uid}}
-#href: {{href}}
-#etag: {{etag}}
-#recurrence_id:
-#_token: {{csrf}}
-#HTTP 200
-#[Asserts]
-#jsonpath "$.['result']" exists
-#jsonpath "$.['message']" exists
+POST http://127.0.0.1:8080/events/delete
+[Form]
+calendar: {{calendar2}}
+uid: {{uid2}}
+href: {{href2}}
+etag: {{etag2}}
+recurrence_id:
+_token: {{csrf}}
+HTTP 200
+[Asserts]
+jsonpath "$.['result']" exists
+jsonpath "$.['message']" exists
 
 # change the calendar
 POST http://127.0.0.1:8080/calendars/save
@@ -222,6 +220,7 @@ HTTP 200
 [Asserts]
 xpath "count(//div)" == 18
 
+
 POST http://127.0.0.1:8080/preferences
 [Form]
 _token: {{csrf}}
@@ -237,6 +236,7 @@ show_now_indicator: true
 list_days: 7
 HTTP 302
 Location: /
+
 
 GET http://127.0.0.1:8080/jssettings
 HTTP 200
