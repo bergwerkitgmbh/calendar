@@ -8,6 +8,6 @@ chmod -R 755 web/var/
 cd web/
 composer install
 cd ..
-php agendavcli migrations:migrate --no-interaction
+#php agendavcli migrations:migrate --no-interaction
 
 apache2ctl -D FOREGROUND

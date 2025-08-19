@@ -1,12 +1,28 @@
 services:
+
+  # Apache2 web server hosting AgenDAV
+  agendav:
+    build: ./docker/agendav/
+    ports:
+      - '8080:80'
+    depends_on:
+      - postgres
+    volumes:
+      - .:/var/www/html
+      - ./docker/agendav/settings.php:/var/www/html/web/config/settings.php
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/agendav?serverVersion=17&charset=utf8"
+
   # PostgreSQL database
   postgres:
-    image: postgres:15-alpine
+    image: postgres:17-alpine
     ports:
       - '5432:5432'
     environment:
       POSTGRES_PASSWORD: 'postgres'
       POSTGRES_USER: 'postgres'
+    volumes:
+      - ./docker/postgres_data:/var/lib/postgresql/data
 
   # Apache2 web server hosting DAViCal
   davical:
@@ -23,40 +39,6 @@ services:
       ROOT_PGUSER: 'postgres'
       ROOT_PGPASSWORD: 'postgres'
       DAVICAL_ADMIN_PASS: 'admin'
-
-  # Apache2 web server hosting AgenDAV
-  agendav:
-    build: ./docker/agendav/
-    ports:
-      - '8080:80'
-    depends_on:
-      db:
-        condition: service_healthy
-    volumes:
-      - .:/var/www/html
-      - ./docker/agendav/settings.php:/var/www/html/web/config/settings.php
-
-  # DB for agendav
-  db:
-    image: mariadb:11.8.2
-    command: '--default-authentication-plugin=mysql_native_password'
-    volumes:
-      - ./docker/agendav/db:/var/lib/mysql
-    environment:
-      - MYSQL_ROOT_PASSWORD=root
-      - MYSQL_DATABASE=db
-      - MYSQL_USER=db
-      - MYSQL_PASSWORD=db
-    healthcheck:
-      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
-      start_period: 10s
-      interval: 10s
-      timeout: 5s
-      retries: 3
-    expose:
-      - '3306'
-    ports:
-      - '3306:3306'
 
   # Mailserver for SMTP and IMAP
   smtp:

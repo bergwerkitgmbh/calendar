@@ -1,34 +1,21 @@
-FROM debian:bookworm
+FROM debian:trixie
 
-# Install prerequisites and add PHP 7.2 repository
+# Install Apache, PHP and other dependencies
 RUN apt-get update -y && \
+    apt-get upgrade -y && \
     apt-get install -y \
+        apache2 \
         curl \
         wget \
-        gnupg2 \
-        ca-certificates \
-        lsb-release \
-        git \
-        apt-transport-https && \
-    wget -qO- https://packages.sury.org/php/apt.gpg | apt-key add - && \
-    echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/php.list && \
-    apt-get update -y
+        php \
+        php-simplexml
 
-# Install Apache, PHP 7.2, and PHP extensions
-RUN apt-get install -y \
-        apache2 \
-        php7.2 \
-        php7.2-sqlite3 \
-        php7.2-ctype \
-        php7.2-curl \
-        php7.2-mbstring \
-        php7.2-mcrypt \
-        php7.2-tokenizer \
-        php7.2-xml \
-        php7.2-xmlreader \
-        php7.2-xmlwriter \
-        php7.2-pdo \
-        php7.2-mysql
+# Install Symfony-CLI
+RUN mkdir -p /symfony-cli && \
+    cd /symfony-cli && \
+    wget https://github.com/symfony-cli/symfony-cli/releases/download/v5.12.0/symfony-cli_linux_amd64.tar.gz && \
+    tar -xvf ./symfony-cli_linux_amd64.tar.gz && \
+    rm symfony-cli_linux_amd64.tar.gz README.md LICENSE
 
 # Install composer
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
@@ -37,6 +24,7 @@ COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
 COPY settings.php /var/www/agendav-2.6.0/web/config/settings.php
 COPY init.sh /var/www/init.sh
+COPY dev.env /var/www/.env
 RUN chmod u+x /var/www/init.sh
 
 WORKDIR /var/www/

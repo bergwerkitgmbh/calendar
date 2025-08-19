@@ -7,6 +7,9 @@
 /var/logs/
 /doc/build
 /web/vendor
+/docker/postgres_data
+/web/var/cache/
+/web/var/log/
 
 # Vagrant
 /.vagrant
@@ -27,4 +30,3 @@ web/public/dist/js/*.js
 /bower_components/
 /dist/
 .idea
-/docker/agendav/db/*
