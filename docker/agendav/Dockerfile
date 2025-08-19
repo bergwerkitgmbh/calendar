@@ -8,7 +8,8 @@ RUN apt-get update -y && \
         curl \
         wget \
         php \
-        php-simplexml
+        php-simplexml \
+        php-zip
 
 # Install Symfony-CLI
 RUN mkdir -p /symfony-cli && \
@@ -24,7 +25,6 @@ COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
 COPY settings.php /var/www/agendav-2.6.0/web/config/settings.php
 COPY init.sh /var/www/init.sh
-COPY dev.env /var/www/.env
 RUN chmod u+x /var/www/init.sh
 
 WORKDIR /var/www/
