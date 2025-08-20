@@ -8,8 +8,7 @@ services:
     depends_on:
       - postgres
     volumes:
-      - .:/var/www/html
-      - ./docker/agendav/settings.php:/var/www/html/web/config/settings.php
+      - ./agendav:/var/www/html/
     environment:
       DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/agendav?serverVersion=17&charset=utf8"
 
@@ -22,7 +21,7 @@ services:
       POSTGRES_PASSWORD: 'postgres'
       POSTGRES_USER: 'postgres'
     volumes:
-      - ./docker/postgres_data:/var/lib/postgresql/data
+      - ./postgres_data:/var/lib/postgresql/data
 
   # Apache2 web server hosting DAViCal
   davical:
