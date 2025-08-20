@@ -31,8 +31,8 @@ COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 
 # Copy Configs and Init Script
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
-COPY init.sh /var/www/init.sh
-RUN chmod u+x /var/www/init.sh
+#COPY init.sh /var/www/init.sh
+#RUN chmod u+x /var/www/init.sh
 
 RUN a2enmod rewrite
 

@@ -9,14 +9,19 @@ services:
       - postgres
     volumes:
       - ./agendav:/var/www/html/
+      - ./docker/agendav/init.sh:/var/www/init.sh
     environment:
       DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/agendav?serverVersion=17&charset=utf8"
+      APP_ENV: dev
+      APP_SECRET: 3bf7f06ac351af330ff56abb29e0d119
 
   # PostgreSQL database
   postgres:
     image: postgres:17-alpine
     ports:
       - '5432:5432'
+    expose:
+      - '5432'
     environment:
       POSTGRES_PASSWORD: 'postgres'
       POSTGRES_USER: 'postgres'
