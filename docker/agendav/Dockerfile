@@ -10,6 +10,7 @@ RUN apt-get update -y && \
         curl \
         wget \
         git \
+        unzip \
         php \
         php-simplexml \
         php-zip \
