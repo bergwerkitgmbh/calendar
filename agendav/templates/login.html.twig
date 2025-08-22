@@ -6,11 +6,11 @@
   <h1>{{ title }}</h1>
 </div>
 
-{% if logo %}
+
 <div id="logo" class="block">
-  <img src="{{ asset(logo, 'img') }}" alt="Logo">
+  <img src="{{ asset('artwork/raw') }}" alt="Logo">
 </div>
-{% endif %}
+
 
 {% if error is defined %}
 <div class="ui-widget loginerrors">
@@ -24,7 +24,7 @@
 
 <div class="loginform ui-corner-all">
   <form method="post" action="{{ path('login') }}" class="form-horizontal">
-    <input type="hidden" name="_token" value="{{ csrf_token.getValue() }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('login') }}">
     <div class="form-group">
       <label class="col-sm-3 control-label" for="user">{% trans %}labels.username{% endtrans %}</label>
       <div class="col-sm-9"><input name="user" class="form-control" type="text"

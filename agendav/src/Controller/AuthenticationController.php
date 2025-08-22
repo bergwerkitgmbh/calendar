@@ -9,11 +9,13 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AuthenticationController extends AbstractController
 {
-    #[Route('/login', methods: ['GET'])]
+    #[Route('/login', methods: ['GET'], name: 'login')]
     public function getLogin(): Response
     {
         #return $app['twig']->render('login.html', $template_vars);
-        return $this->render('login.html.twig', []);
+        return $this->render('login.html.twig', [
+            'title' => 'AgenDAV Login',
+        ]);
     }
 
     #[Route('/login', methods: ['POST'])]
