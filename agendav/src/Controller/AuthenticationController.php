@@ -12,7 +12,6 @@ class AuthenticationController extends AbstractController
     #[Route('/login', methods: ['GET'], name: 'login')]
     public function getLogin(): Response
     {
-        #return $app['twig']->render('login.html', $template_vars);
         return $this->render('login.html.twig', [
             'title' => 'AgenDAV Login',
         ]);
