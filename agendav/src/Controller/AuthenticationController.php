@@ -2,15 +2,18 @@
 
 namespace App\Controller;
 
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Response;
 
-class AuthenticationController
+
+class AuthenticationController extends AbstractController
 {
     #[Route('/login', methods: ['GET'])]
     public function getLogin(): Response
     {
-        return new Response('<h3>getLogin dummy<h3>');
+        #return $app['twig']->render('login.html', $template_vars);
+        return $this->render('login.html.twig', []);
     }
 
     #[Route('/login', methods: ['POST'])]
