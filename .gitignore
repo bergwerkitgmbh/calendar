@@ -4,7 +4,7 @@
 .AppleDouble
 .LSOverride
 
-/postgres_data
+/db_data
 /agendav/var/*
 /agendav/vendor/
 

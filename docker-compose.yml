@@ -6,15 +6,28 @@ services:
     ports:
       - '8080:80'
     depends_on:
-      - postgres
+      - agendav_pg
     volumes:
       - ./agendav:/var/www/html/
       - ./docker/agendav/init.sh:/var/www/init.sh
     environment:
-      DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/agendav?serverVersion=17&charset=utf8"
+      DATABASE_URL: "postgresql://postgres:postgres@agendav_pg:5432/postgres?serverVersion=17&charset=utf8"
       APP_ENV: dev
       APP_SECRET: 3bf7f06ac351af330ff56abb29e0d119
-  
+
+  # PostgreSQL database for agendav
+  agendav_pg:
+    image: postgres:17-alpine
+    ports:
+      - '5433:5432'
+    expose:
+      - '5432'
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'postgres'
+    volumes:
+      - ./db_data/agendav:/var/lib/postgresql/data
+
   # Gulp for asset compilation
   gulp:
     build: ./docker/gulp/
@@ -26,34 +39,34 @@ services:
     profiles:
       - disable # temporarily disable container
 
-  # PostgreSQL database
-  postgres:
-    image: postgres:17-alpine
-    ports:
-      - '5432:5432'
-    expose:
-      - '5432'
-    environment:
-      POSTGRES_PASSWORD: 'postgres'
-      POSTGRES_USER: 'postgres'
-    volumes:
-      - ./postgres_data:/var/lib/postgresql/data
-
   # Apache2 web server hosting DAViCal
   davical:
     build: docker/davical
     ports:
       - '8081:80'
     depends_on:
-      - postgres
+      - davical_pg
     environment:
-      PGHOST: 'postgres'
+      PGHOST: 'davical_pg'
       PGPASSWORD: 'davical'
       # the following is only needed to run database migrations
       RUN_MIGRATIONS_AT_STARTUP: 'true'
       ROOT_PGUSER: 'postgres'
       ROOT_PGPASSWORD: 'postgres'
       DAVICAL_ADMIN_PASS: 'admin'
+
+  # PostgreSQL database for davical
+  davical_pg:
+    image: postgres:15-alpine
+    ports:
+      - '5432:5432'
+    expose:
+      - '5432'
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'postgres'
+    volumes:
+      - ./db_data/davical:/var/lib/postgresql/data
 
   # Mailserver for SMTP and IMAP
   smtp:
