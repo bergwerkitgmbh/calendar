@@ -29,7 +29,7 @@ use App\CalDAV\Resource\Calendar;
 /**
  * This is a service to retrieve shares and related principals. Also proxies a SharesRepository 
  */
-class SharingResolver implements ShareRepository
+class SharingResolver #implements ShareRepository
 {
     /** @var App\Repositories\ShareRepository */
     protected $shares_repository;
