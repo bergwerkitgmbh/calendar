@@ -42,7 +42,7 @@ class GuzzleClientService
 
     private \GuzzleHttp\Client $client;
 
-    public function __construct(ParameterBagInterface $paramBag)
+    public function __construct(ParameterBag $paramBag)
     {
         // get Settings from services.yaml
         $caldav_base_url = $paramBag->get('caldav.baseurl');
@@ -93,7 +93,7 @@ class HttpClientService
 {
     private $client;
 
-    public function __construct(ParameterBagInterface $paramBag, GuzzleClientService $guzzle)
+    public function __construct(ParameterBag $paramBag, GuzzleClientService $guzzle)
     {
         $caldav_authmethod = $paramBag->get('caldav.authmethod');
 
@@ -203,7 +203,7 @@ class CalendarFinderService
 {
     private $finder;
 
-    public function __construct(CaldavClientService $caldav_client, ParameterBagInterface $paramBag)
+    public function __construct(CaldavClientService $caldav_client, ParameterBag $paramBag)
     {
         $this->finder = new \App\CalendarFinder(
             $app['session'],
@@ -222,3 +222,93 @@ class CalendarFinderService
     }
 }
 
+// Event builder
+class EventBuilderService
+{
+    private $builder;
+
+    public function __construct()
+    {
+        $timezone = new \DateTimeZone($app['user.timezone']);
+
+        $this->builder = new \App\Event\Builder\VObjectBuilder($timezone);
+    }
+
+    public function get(): \App\Event\Builder\VObjectBuilder
+    {
+        return $this->builder;
+    }
+}
+
+// CSRF manager that stores tokens inside sessions
+class CsrfManagerService
+{
+    private $manager;
+
+    public function __construct()
+    {
+        $storage = new \Symfony\Component\Security\Csrf\TokenStorage\SessionTokenStorage($app['session']);
+        $this->manager = new \Symfony\Component\Security\Csrf\CsrfTokenManager(null, $storage);
+    }
+
+    public function get(): \Symfony\Component\Security\Csrf\CsrfTokenManager
+    {
+        return $this->manager;
+    }
+}
+
+// Shares repository -> Entity ???
+
+// Sharing resolver
+class SharingResolverService
+{
+    private $resolver;
+
+    public function __construct()
+    {
+        $shares_repository = $app['shares.repository'];
+        $principals_repository = $app['principals.repository'];
+
+        $this->resolver = new \App\Sharing\SharingResolver(
+        $shares_repository,
+        $principals_repository
+    );
+    }
+
+    public function get(): \App\Sharing\SharingResolver
+    {
+        return $this->resolver;
+    }
+}
+
+// Configured permissions
+class PermissionService
+{
+    private $perms;
+
+    public function __construct()
+    {
+        $this->perms = new \App\CalDAV\Share\Permissions($app['calendar.sharing.permissions']);
+    }
+
+    public function get(): \App\CalDAV\Share\Permissions
+    {
+        return $this->perms;
+    }
+}
+
+// ACL factory
+class AclService
+{
+    private $acl;
+
+    public function __construct()
+    {
+        $this->acl = new \App\CalDAV\Share\ACL($app['permissions']);
+    }
+
+    public function get(): \App\CalDAV\Share\ACL
+    {
+        return $this->acl;
+    }
+}
