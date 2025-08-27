@@ -3,14 +3,14 @@
 namespace App\Services;
 
 use App\Services\CaldavClient;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBag;
+use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 // Calendar finder
 class CalendarFinder
 {
     private $finder;
 
-    public function __construct(CaldavClient $caldav_client, ParameterBag $paramBag)
+    public function __construct(CaldavClient $caldav_client, ParameterBagInterface $paramBag)
     {
         $this->finder = new \App\CalendarFinder(
             $app['session'],

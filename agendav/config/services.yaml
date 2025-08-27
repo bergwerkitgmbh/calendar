@@ -61,25 +61,25 @@ parameters:
 
     # Calendar sharing permissions. In case of doubt, do not modify them
     # These defaults are only useful for DAViCal (http://wiki.davical.org/index.php/Permissions)
-    calendar.sharing.permissions: [
-        owner: [
-            '{DAV:}all',
-            '{DAV:}read',
-            '{DAV:}unlock',
-            '{DAV:}read-acl',
-            '{DAV:}read-current-user-privilege-set',
-            '{DAV:}write-acl',
-            '{urn:ietf:params:xml:ns:caldav}read-free-busy',
-            '{DAV:}write',
-            '{DAV:}write-properties',
-            '{DAV:}write-content',
-            '{DAV:}bind',
-            '{DAV:}unbind'
-        ],
-        read-only: [ '{DAV:}read', '{urn:ietf:params:xml:ns:caldav}read-free-busy'],
-        read-write: [ '{DAV:}read', '{DAV:}write', '{urn:ietf:params:xml:ns:caldav}read-free-busy' ],
-        default: [ '{urn:ietf:params:xml:ns:caldav}read-free-busy' ]
-    ]
+    #calendar.sharing.permissions: [
+    #    owner: [
+    #        '{DAV:}all',
+    #        '{DAV:}read',
+    #        '{DAV:}unlock',
+    #        '{DAV:}read-acl',
+    #        '{DAV:}read-current-user-privilege-set',
+    #        '{DAV:}write-acl',
+    #        '{urn:ietf:params:xml:ns:caldav}read-free-busy',
+    #        '{DAV:}write',
+    #        '{DAV:}write-properties',
+    #        '{DAV:}write-content',
+    #        '{DAV:}bind',
+    #        '{DAV:}unbind'
+    #    ],
+    #    read-only: [ '{DAV:}read', '{urn:ietf:params:xml:ns:caldav}read-free-busy'],
+    #    read-write: [ '{DAV:}read', '{DAV:}write', '{urn:ietf:params:xml:ns:caldav}read-free-busy' ],
+    #    default: [ '{urn:ietf:params:xml:ns:caldav}read-free-busy' ]
+    #]
 
     # Default timezone
     defaults.timezone: 'Europe/Madrid'
@@ -163,6 +163,5 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
-
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

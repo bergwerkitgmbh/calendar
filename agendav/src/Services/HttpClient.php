@@ -2,23 +2,21 @@
 
 namespace App\Services;
 
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBag;
+use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 use App\Services\GuzzleClient;
 
 class HttpClient
 {
     private $client;
 
-    public function __construct(ParameterBag $paramBag, GuzzleClient $guzzle)
+    public function __construct(ParameterBagInterface $paramBag, RequestStack $requestStack, GuzzleClient $guzzle)
     {
-        $caldav_authmethod = $paramBag->get('caldav.authmethod');
-
         $this->client = \App\Http\ClientFactory::create(
             $guzzle->get(),
-            $app['session'],
-            $caldav_authmethod,
+            $requestStack->getSession(),
+            $paramBag->get('caldav.authmethod'),
         );
-
     }
 
     public function get(): \App\Http\Client

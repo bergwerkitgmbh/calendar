@@ -2,21 +2,19 @@
 
 namespace App\Services;
 
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBag;
+use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 // Guzzle HTTP client
 class GuzzleClient
 {
-
     private \GuzzleHttp\Client $client;
 
-    public function __construct(ParameterBag $paramBag)
+    public function __construct(ParameterBagInterface $paramBag, RequestStack $requestStack)
     {
-        // get Settings from services.yaml
-        $caldav_base_url = $paramBag->get('caldav.baseurl');
-        $caldav_connect_timeout = $paramBag->get('caldav.connect.timeout');
-        $caldav_response_timeout = $paramBag->get('caldav.response.timeout');
-        $caldav_certificate_verify = $paramBag->get('caldav.certificate.verify');
+
+        //get the current users session
+
 
         // Generate Guzzle default stack handler
         $stack = \GuzzleHttp\HandlerStack::create();
@@ -35,16 +33,18 @@ class GuzzleClient
         }
         */
 
-        $baseurl = $caldav_base_url;
+        $baseurl = $paramBag->get('caldav.baseurl');
+
         // Pass username of logged-in user to baseurl to select calendar dynamically
-        $baseurl = str_replace('%u', $app['session']->get('username'), $baseurl);
+        $username = $requestStack->getSession()->get('username');
+        $baseurl = str_replace('%u', $username, $baseurl);
 
         $client = new \GuzzleHttp\Client([
-            'base_uri' => $baseurl,
-            'handler' => $stack,
-            'connect_timeout' => $caldav_connect_timeout,
-            'timeout' => $caldav_response_timeout,
-            'verify' => $caldav_certificate_verify,
+            'base_uri'          => $baseurl,
+            'handler'           => $stack,
+            'connect_timeout'   => $paramBag->get('caldav.connect.timeout'),
+            'timeout'           => $paramBag->get('caldav.response.timeout'),
+            'verify'            => $paramBag->get('caldav.certificate.verify'),
         ]);
 
         $this->client = $client;
