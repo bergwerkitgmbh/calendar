@@ -1,11 +1,11 @@
-{% extends 'layout.html' %}
+{% extends 'layout.html.twig' %}
 
 {% block content %}
-{% include 'parts/navbar.html' %}
+{% include 'parts/navbar.html.twig' %}
     <div class="container-fluid">
         <div class="wrapper">
             <div id="sidebar">
-                {% include 'parts/sidebar.html' %}
+                {% include 'parts/sidebar.html.twig' %}
             </div>
             <div id="content">
                 <div id="calendar_view"></div>
@@ -16,6 +16,6 @@
 
 {% block bottom %}
     {% set load_fullcalendar_locale = true %}
-    {% include 'parts/agendavjs.html' %}
-    {% include 'parts/bottom.html' %}
+    {#% include 'parts/agendavjs.html.twig' %#}
+    {#% include 'parts/bottom.html.twig' %#}
 {% endblock %}
