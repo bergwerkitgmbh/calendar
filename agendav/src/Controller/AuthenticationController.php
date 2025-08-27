@@ -77,7 +77,7 @@ class AuthenticationController extends AbstractController
         return $this->render('login.html', $template_vars);
     }
 
-    #[Route('/logout', methods: ['GET'])]
+    #[Route('/logout', methods: ['GET'], name: 'logout')]
     public function getLogout(): Response
     {
         return new Response('<h3>getLogout dummy<h3>');

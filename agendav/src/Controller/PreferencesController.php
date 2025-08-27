@@ -14,7 +14,7 @@ class PreferencesController
         return new Response('<h3>preferences dummy<h3>');
     }
 
-    #[Route('/', methods: ['POST'])]
+    #[Route('/', methods: ['POST'], name: 'preferences')]
     public function postPreferences(): Response
     {
         return new Response('<h3>preferences dummy<h3>');
