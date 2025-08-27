@@ -81,7 +81,7 @@ class Client
      * user
      *
      * @return string   Principal URL
-     * @throws \AgenDAV\Exception\NotFound if no current-user-principal is returned
+     * @throws \App\Exception\NotFound if no current-user-principal is returned
      */
     public function getCurrentUserPrincipal()
     {

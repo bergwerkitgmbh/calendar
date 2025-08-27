@@ -2,14 +2,16 @@
 
 namespace App\Services;
 
+use Symfony\Component\HttpFoundation\RequestStack;
+
 // CSRF manager that stores tokens inside sessions
 class CsrfManager
 {
     private $manager;
 
-    public function __construct()
+    public function __construct(RequestStack $requestStack)
     {
-        $storage = new \Symfony\Component\Security\Csrf\TokenStorage\SessionTokenStorage($app['session']);
+        $storage = new \Symfony\Component\Security\Csrf\TokenStorage\SessionTokenStorage($requestStack);
         $this->manager = new \Symfony\Component\Security\Csrf\CsrfTokenManager(null, $storage);
     }
 

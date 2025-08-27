@@ -36,7 +36,7 @@ parameters:
     log.level: 'INFO'
 
     # Base URL
-    caldav.baseurl: 'http://localhost:81/'
+    caldav.baseurl: 'http://davical:80/'
 
     # Authentication method required by CalDAV server (basic or digest)
     caldav.authmethod: 'basic'

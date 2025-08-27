@@ -44,6 +44,8 @@ services:
     build: docker/davical
     ports:
       - '8081:80'
+    expose:
+      - '80'
     depends_on:
       - davical_pg
     environment:

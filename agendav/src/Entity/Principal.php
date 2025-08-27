@@ -22,6 +22,13 @@ class Principal
     #[ORM\Column(length: 255)]
     private ?string $email = null;
 
+    const DISPLAYNAME = '{DAV:}displayname';
+
+    public function __construct($url)
+    {
+        $this->url = $url;
+    }
+
     public function getId(): ?int
     {
         return $this->id;
