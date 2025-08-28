@@ -37,7 +37,7 @@ services:
     command:
       - 'gulp'
     profiles:
-      - disable # temporarily disable container
+      - disable # disable container from running by default
 
   # Apache2 web server hosting DAViCal
   davical:
