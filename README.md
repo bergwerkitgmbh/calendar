@@ -73,6 +73,21 @@ choose to prioritize stability and compatibility over new features for now.
 
 [Contributions](./CONTRIBUTING.md) are welcome!
 
+# Asset Compilation:
+
+Compilation is intended to be done with a docker container.
+
+`docker compose up gulp --build`
+
+If you don't have Docker at your disposal follow these steps:
+
+1. Move the `package.json` and `gulpfile.js` from the `./docker/gulp` directory to the `./agendav` directory
+2. Make sure you have `Node-js 14` installed.
+3. Install Gulp globally: `npm install --global gulp-cli`
+4. Install npm packages: `npm install`
+5. Install Gulp & extensions: `npm install gulp gulp-less gulp-clean-css gulp-uglify gulp-dust`
+6. compile assets by running the `gulpfile.js` file with `gulp`.
+
 
 # AgenDAV Routes:
 
