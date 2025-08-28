@@ -32,8 +32,8 @@ services:
   gulp:
     build: ./docker/gulp/
     volumes:
-      - ./docker/gulp/gulpfile.js:/app/gulpfile.js
-      - ./agendav/assets:/app/assets
+      - ./docker/gulp/gulpfile.js:/agendav/gulpfile.js
+      - ./agendav/assets:/agendav/assets
     command:
       - 'gulp'
     profiles:

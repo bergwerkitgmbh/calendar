@@ -3,10 +3,12 @@
 .DS_Store
 .AppleDouble
 .LSOverride
+.idea
 
 /db_data
 /agendav/var/*
 /agendav/vendor/
-
-# Development
-.idea
+/agendav/assets/artwork
+/agendav/assets/img
+/agendav/assets/js
+/agendav/assets/templates

@@ -1,7 +1,7 @@
 FROM node:14-alpine
 
 # set workdir
-WORKDIR /app
+WORKDIR /agendav
 
 # install gulp globally
 RUN npm install --global gulp-cli

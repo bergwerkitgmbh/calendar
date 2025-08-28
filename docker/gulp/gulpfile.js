@@ -1,30 +1,44 @@
-
 const { src, dest, series } = require('gulp');
 const less = require('gulp-less');
 const cleanCSS = require('gulp-clean-css');
 const uglify = require('gulp-uglify');
 const dust = require('gulp-dust');
 
-
-
 // Build tasks
 async function buildTemplates() {
-    await src('/app/assets/templates/*.dust')
+    await src('./assets/source/templates/*.dust')
     .pipe(dust({ variable: 'data' }))
-    .pipe(dest('/app/assets/output/templates.js'));
+    .pipe(dest('./assets/templates'));
 };
 
 async function buildCSS() {
-    await src(['/app/assets/less/agendav.less', '/app/assets/css/*.css', '/app/assets/print-css/*.css'])
+    await src([
+        './assets/source/less/agendav.less',
+        './assets/source/css/*.css',
+        './assets/source/print-css/*.css'
+    ])
     .pipe(less())
     .pipe(cleanCSS())
-    .pipe(dest('/app/assets/output/css'));
+    .pipe(dest('./assets/css'));
 };
 
 async function buildJS() {
-    await src(['/app/assets/js/core/*.js', '/app/assets/js/other/*.js', '/app/assets/js/app/*.js', '/app/assets/templates/templates.js'])
+    await src([
+        './assets/source/js/core/*.js',
+        './assets/source/js/other/*.js',
+        './assets/source/js/app/*.js',
+        './assets/source/templates/templates.js'
+    ])
     .pipe(uglify())
-    .pipe(dest('/app/assets/output/js'));
+    .pipe(dest('./assets/js'));
 };
 
-exports.default = series( buildTemplates, buildCSS, buildJS);
+async function copyImages() {
+    await src('./assets/source/img/**/*')
+    .pipe(dest('./assets/img'));
+
+    await src('./assets/source/artwork/**/*')
+    .pipe(dest('./assets/artwork'));
+}
+
+exports.default = series( buildTemplates, buildCSS, buildJS, copyImages);
