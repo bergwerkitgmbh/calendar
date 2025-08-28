@@ -9,6 +9,7 @@
 /agendav/var/*
 /agendav/vendor/
 /agendav/assets/artwork
+/agendav/assets/css
 /agendav/assets/img
 /agendav/assets/js
 /agendav/assets/templates
