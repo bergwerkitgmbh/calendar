@@ -1,10 +1,10 @@
-const { src, dest, series } = require('gulp');
+const { src, dest, parallel } = require('gulp');
 const less = require('gulp-less');
 const cleanCSS = require('gulp-clean-css');
 const uglify = require('gulp-uglify');
 const dust = require('gulp-dust');
 
-// Build tasks
+
 async function buildTemplates() {
     await src('./assets/source/templates/*.dust')
     .pipe(dust({ variable: 'data' }))
@@ -41,4 +41,5 @@ async function copyImages() {
     .pipe(dest('./assets/artwork'));
 }
 
-exports.default = series( buildTemplates, buildCSS, buildJS, copyImages);
+
+exports.default = parallel( buildTemplates, buildCSS, buildJS, copyImages);
