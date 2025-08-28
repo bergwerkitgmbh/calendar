@@ -6,13 +6,13 @@ const dust = require('gulp-dust');
 
 
 async function buildTemplates() {
-    await src('./assets/source/templates/*.dust')
+    src('./assets/source/templates/*.dust')
     .pipe(dust({ variable: 'data' }))
     .pipe(dest('./assets/templates'));
 };
 
 async function buildCSS() {
-    await src([
+    src([
         './assets/source/less/agendav.less',
         './assets/source/css/*.css',
         './assets/source/print-css/*.css'
@@ -23,7 +23,7 @@ async function buildCSS() {
 };
 
 async function buildJS() {
-    await src([
+    src([
         './assets/source/js/core/*.js',
         './assets/source/js/other/*.js',
         './assets/source/js/app/*.js',
@@ -34,12 +34,11 @@ async function buildJS() {
 };
 
 async function copyImages() {
-    await src('./assets/source/img/**/*')
+    src('./assets/source/img/**/*')
     .pipe(dest('./assets/img'));
 
-    await src('./assets/source/artwork/**/*')
+    src('./assets/source/artwork/**/*')
     .pipe(dest('./assets/artwork'));
 }
 
-
-exports.default = parallel( buildTemplates, buildCSS, buildJS, copyImages);
+exports.default = parallel( buildTemplates, buildCSS, buildJS, copyImages );

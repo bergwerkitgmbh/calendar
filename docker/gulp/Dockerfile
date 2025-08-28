@@ -8,7 +8,7 @@ RUN npm install --global gulp-cli
 
 # copy package.json and install packages
 COPY package.json .
-RUN npm install
+RUN npm install --save-dev
 
 # install local gulp and its extensions
 RUN npm install gulp &&\
