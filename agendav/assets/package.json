@@ -48,5 +48,12 @@
     "moment-timezone": "~0.5.0",
     "rrule": "~2.1.0",
     "uglify-js": "~2.7.5"
+  },
+  "dependencies": {
+    "gulp": "^5.0.1",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-dust": "^5.0.0",
+    "gulp-less": "^5.0.0",
+    "gulp-uglify": "^3.0.2"
   }
 }

@@ -23,6 +23,19 @@ class AuthenticationController extends AbstractController
         $request->getSession(); # init session
         return $this->render('login.html.twig', [
             'title' => 'AgenDAV Login',
+            'stylesheets' => [
+                'agendav.css',
+                'colorpicker.css',
+                'freeow.css',
+                'fullcalendar.css',
+                'fullcalendar.print.css',
+                'jquery-ui.css',
+                'jquery-ui.structure.css',
+                'jquery-ui.theme.css',
+                'jquery.qtip.css',
+                'jquery.timepicker.css',
+                'print.css',                
+            ],
         ]);
     }
 

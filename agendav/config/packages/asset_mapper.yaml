@@ -2,7 +2,12 @@ framework:
     asset_mapper:
         # The paths to make available to the asset mapper.
         paths:
-            - assets/
+            - assets/artwork
+            - assets/css
+            - assets/img
+            - assets/js
+            - assets/templates
+            - assets/font
         missing_import_mode: strict
 
 when@prod:

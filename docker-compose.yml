@@ -32,10 +32,8 @@ services:
   gulp:
     build: ./docker/gulp/
     volumes:
-      - ./docker/gulp/gulpfile.js:/agendav/gulpfile.js
-      - ./agendav/assets:/agendav/assets
-    command:
-      - 'gulp'
+      - ./agendav/assets:/agendav
+    command: ["sh", "build_assets.sh"]
     profiles:
       - disable # disable container from running by default
 
