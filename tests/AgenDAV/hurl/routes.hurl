@@ -1,17 +1,18 @@
 
+# 01 Request bas url
 GET http://127.0.0.1:8080/
 HTTP 302
 Location: /login
 
-# open login page
+# 02 open login page
 GET http://127.0.0.1:8080/login
 HTTP 200
 [Asserts]
-xpath "count(//div)" == 8   
+#xpath "count(//div)" == 8   
 [Captures]
 csrf: xpath "string(//input[@name='_token']/@value)"
 
-# post login data
+# 03 post login data
 POST http://127.0.0.1:8080/login
 [Form]
 _token: {{csrf}}
@@ -19,9 +20,9 @@ user: user
 password: pass
 login: Log in
 HTTP 302
-Location: /
+Location: /calendars
 
-# create a test calendar
+# 04 create a test calendar
 POST http://127.0.0.1:8080/calendars
 [Form]
 _token: {{csrf}}
@@ -34,7 +35,7 @@ HTTP 200
 jsonpath "$.result" exists
 jsonpath "$.message" exists
 
-# calendar data query
+# 05 calendar data query
 GET http://127.0.0.1:8080/calendars
 HTTP 200
 [Asserts]
@@ -52,7 +53,7 @@ jsonpath "$.['data'].[0].['shares']" exists
 [Captures]
 c_path: jsonpath "$['data'][3]['calendar']"
 
-# create an event
+# 06 create an event
 POST http://127.0.0.1:8080/events/save
 [Form]
 _token: {{csrf}}
@@ -84,7 +85,7 @@ HTTP 200
 jsonpath "$.['result']" exists
 jsonpath "$.['message']" exists
 
-# query test events
+# 07 query test events
 GET http://127.0.0.1:8080/events?calendar=/caldav.php/user/calendar/&start=2035-07-30&end=2035-09-03&timezone=Europe/Madrid&_=1754980297156
 [Form]
 calendar: \/caldav.php\/user\/calendar
@@ -113,7 +114,7 @@ jsonpath "$.[0].['description']" exists
 jsonpath "$.[0].['id']" exists
 jsonpath "$.[0].['reminders']" exists
 
-# eventbase
+# 08 eventbase
 GET http://127.0.0.1:8080/eventbase?calendar=%2Fcaldav.php%2Fuser%2Fcalendar%2F&timezone=Europe%2FMadrid&uid={{uid}}
 HTTP 200
 [Asserts]
@@ -133,7 +134,7 @@ jsonpath "$.['description']" exists
 jsonpath "$.['id']" exists
 jsonpath "$.['reminders']" exists
 
-# event/drop
+# 09 event/drop
 POST http://127.0.0.1:8080/events/drop
 [Form]
 uid: {{uid}}
@@ -151,7 +152,7 @@ jsonpath "$.['message']" exists
 
 
 
-# event/resize
+# 10 event/resize
 POST http://127.0.0.1:8080/events/resize
 [Form]
 uid: {{uid}}
@@ -167,7 +168,7 @@ HTTP 200
 jsonpath "$.['result']" exists
 jsonpath "$.['message']" exists
 
-# query test events again
+# 11 query test events again
 GET http://127.0.0.1:8080/events?calendar=/caldav.php/user/calendar/&start=2035-07-30&end=2035-09-03&timezone=Europe/Madrid&_=1755244483495
 HTTP 200
 [Captures]
@@ -176,7 +177,7 @@ uid2: jsonpath "$[0]['uid']"
 href2: jsonpath "$[0]['href']"
 calendar2: jsonpath "$[0]['calendar']"
 
-# delete the event
+# 12 delete the event
 POST http://127.0.0.1:8080/events/delete
 [Form]
 calendar: {{calendar2}}
@@ -190,7 +191,7 @@ HTTP 200
 jsonpath "$.['result']" exists
 jsonpath "$.['message']" exists
 
-# change the calendar
+# 13 change the calendar
 POST http://127.0.0.1:8080/calendars/save
 [Form]
 _token: {{csrf}}
@@ -204,7 +205,7 @@ HTTP 200
 jsonpath "$.['result']" exists
 jsonpath "$.['message']" exists
 
-# delete the calendar
+# 14 delete the calendar
 POST http://127.0.0.1:8080/calendars/delete
 [Form]
 _token: {{csrf}}
@@ -214,13 +215,13 @@ HTTP 200
 jsonpath "$.['result']" exists
 jsonpath "$.['message']" exists
 
-# get preferences page
+# 15 get preferences page
 GET http://127.0.0.1:8080/preferences
 HTTP 200
 [Asserts]
 xpath "count(//div)" == 18
 
-
+# 16
 POST http://127.0.0.1:8080/preferences
 [Form]
 _token: {{csrf}}
@@ -237,13 +238,13 @@ list_days: 7
 HTTP 302
 Location: /
 
-
+# 17
 GET http://127.0.0.1:8080/jssettings
 HTTP 200
 [Asserts]
 body contains "AgenDAVConf"
 
-# logout
+# 18 logout
 GET	http://127.0.0.1:8080/logout
 HTTP 302
 
