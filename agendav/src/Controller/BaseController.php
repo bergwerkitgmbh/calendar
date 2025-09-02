@@ -21,7 +21,7 @@ class BaseController extends AbstractController
     protected function validateInput(Request $request, array $fields)
     {
         foreach ($fields as $field) {
-            if (empty($request->request->get($field))) {
+            if (empty($request->get($field))) {
                 return false;
             }
         }
