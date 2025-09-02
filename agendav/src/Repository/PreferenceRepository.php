@@ -15,8 +15,8 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 class PreferenceRepository extends ServiceEntityRepository
 {
     private ParameterBagInterface $paramBag;
-    private Preference $userPrefernce;
     private EntityManagerInterface $entityManager;
+    private Preference $userPreference;
 
     public function __construct(
         ManagerRegistry $registry,
@@ -27,8 +27,8 @@ class PreferenceRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Preference::class);
         $this->paramBag = $parameterBag;
-        $this->fetchPreferences( $requestStack->getSession()->get('username') );
         $this->entityManager = $entityManagerInterface;
+        $this->fetchPreferences( $requestStack->getSession()->get('username') );
     }
 
     // retrieves the prefereces as a Prefernce Object of given username
@@ -58,22 +58,23 @@ class PreferenceRepository extends ServiceEntityRepository
             ];
         }
 
-        $this->userPrefernce = new Preference ($username, $prefs);
+        $this->userPreference = new Preference ($username, $prefs);
+        $this->persistPreferences();
     }
 
-    public function presistPreferences()
+    public function persistPreferences()
     {
-        $this->entityManager->persist( $this->userPrefernce );
+        $this->entityManager->persist( $this->userPreference );
     }
 
     public function setOption(string $option, string $value)
     {
-        $this->userPrefernce->setOption($option, $value);
-        $this->presistPreferences();
+        $this->userPreference->setOption($option, $value);
+        $this->persistPreferences();
     }
 
     public function getOption(string $option): string
     {
-        return $this->userPrefernce->getOption($option);
+        return $this->userPreference->getOption($option);
     }
 }
