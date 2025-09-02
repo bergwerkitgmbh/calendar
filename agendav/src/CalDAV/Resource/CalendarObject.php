@@ -35,7 +35,7 @@ class CalendarObject
     const DATA = '{urn:ietf:params:xml:ns:caldav}calendar-data';
     const ETAG = '{DAV:}getetag';
     
-    protected \App\Event $event;
+    protected ?\App\Event $event;
     protected string $url;
     protected \App\CalDAV\Resource\Calendar $calendar;
     protected string $etag;
