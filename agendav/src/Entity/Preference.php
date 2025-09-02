@@ -22,28 +22,22 @@ class Preference
     }
 
     public function getUsername(): string
-    {
-        return $this->username;
-    }
+    { return $this->username; }
 
     public function setUsername(string $username)
-    {
-        $this->username = $username;
-    }
+    { $this->username = $username; }
 
-    public function getOptions(): array
-    {
-        return $this->options;
-    }
 
-    public function setAllOptions(array $options)
-    {
-        $this->options = $options;
-    }
+    public function getOption(string $key): string
+    { return $this->options[$key]; }
 
     public function setOption(string $key, string $value)
-    {
-        $this->options[$key] = $value;
-    }
+    { $this->options[$key] = $value; }
 
+    // possibly unused, implement in repo if needed
+    public function getAllOptions(): array
+    { return $this->options; }
+
+    public function setAllOptions(array $options)
+    { $this->options = $options; }
 }
