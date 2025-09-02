@@ -22,7 +22,7 @@ namespace App\Event\Builder;
  */
 
 use App\Uuid;
-use App\DateHelper;
+use App\Services\DateHelper;
 use App\Event;
 use App\Event\Builder;
 use App\Event\VObjectEvent;
