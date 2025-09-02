@@ -10,42 +10,40 @@ use Doctrine\ORM\Mapping as ORM;
 class Preference
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
-
     #[ORM\Column(length: 255)]
-    private ?string $username = null;
+    private string $username;
 
-    #[ORM\Column(type: Types::TEXT)]
-    private ?string $options = null;
+    #[ORM\Column(type: Types::JSON)]
+    private array $options;
 
-    public function getId(): ?int
-    {
-        return $this->id;
+    public function __construct(string $username, array $options) {
+        $this->username = $username;
+        $this->options = $options;
     }
 
-    public function getUsername(): ?string
+    public function getUsername(): string
     {
         return $this->username;
     }
 
-    public function setUsername(string $username): static
+    public function setUsername(string $username)
     {
         $this->username = $username;
-
-        return $this;
     }
 
-    public function getOptions(): ?string
+    public function getOptions(): array
     {
         return $this->options;
     }
 
-    public function setOptions(string $options): static
+    public function setAllOptions(array $options)
     {
         $this->options = $options;
-
-        return $this;
     }
+
+    public function setOption(string $key, string $value)
+    {
+        $this->options[$key] = $value;
+    }
+
 }
