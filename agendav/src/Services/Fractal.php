@@ -13,7 +13,7 @@ class Fractal
         $this->fractal->setSerializer( new \League\Fractal\Serializer\DataArraySerializer() );
     }
 
-    public function getFractal()
+    public function get()
     {
         return $this->fractal;
     }
