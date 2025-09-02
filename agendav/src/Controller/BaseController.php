@@ -59,7 +59,7 @@ class BaseController extends AbstractController
     }
 
     // Generates a success message
-    protected function generateSuccess(string $message = ''): JsonResponse
+    protected function generateSuccess(string|array $message = ''): JsonResponse
     {
         $result = [
             'result' => 'SUCCESS',
