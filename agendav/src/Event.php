@@ -127,7 +127,7 @@ interface Event
      * is specified
      */
 
-    public function getEventInstance(?RecurrenceId $recurrence_id);
+    public function getEventInstance(?RecurrenceId $recurrence_id = null);
 
     /**
      * Adds an EventInstance for this event. In case the event is not recurrent,
