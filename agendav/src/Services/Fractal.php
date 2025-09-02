@@ -2,6 +2,9 @@
 
 namespace App\Services;
 
+use App\Data\Serializer\PlainSerializer;
+use League\Fractal\Serializer\DataArraySerializer;
+
 // Fractal manager
 class Fractal
 {
@@ -10,11 +13,19 @@ class Fractal
     public function __construct()
     {
         $this->fractal = new \League\Fractal\Manager();
-        $this->fractal->setSerializer( new \League\Fractal\Serializer\DataArraySerializer() );
     }
 
-    public function get()
+
+    public function get(string $serializer = 'DataArray')
     {
+        if ($serializer === 'DataArray') {
+            $this->fractal->setSerializer( new DataArraySerializer() );
+        }
+
+        if ($serializer === 'PlainSerializer') {
+            $this->fractal->setSerializer( new PlainSerializer );
+        }
+
         return $this->fractal;
     }
 }
