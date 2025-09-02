@@ -15,7 +15,7 @@ class DateHelper
         // Check for errors
         $err = \DateTimeImmutable::getLastErrors();
 
-        if ( false === $result || $err['warning_count'] > 0 ) {
+        if ( false === $result || is_array($err) ) {
             throw new \InvalidArgumentException('Error building DateTimeImmutable object');
         }
 
