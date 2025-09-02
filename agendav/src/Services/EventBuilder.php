@@ -2,15 +2,16 @@
 
 namespace App\Services;
 
+use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 // Event builder
 class EventBuilder
 {
     private $builder;
 
-    public function __construct()
+    public function __construct(ParameterBagInterface $parmaeterBag)
     {
-        $timezone = new \DateTimeZone($app['user.timezone']);
+        $timezone = new \DateTimeZone($parmaeterBag->get('user.timezone'));
 
         $this->builder = new \App\Event\Builder\VObjectBuilder($timezone);
     }
