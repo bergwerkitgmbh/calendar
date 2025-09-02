@@ -9,9 +9,9 @@ class EventBuilder
 {
     private $builder;
 
-    public function __construct(ParameterBagInterface $parmaeterBag)
+    public function __construct(ParameterBagInterface $parameterBag)
     {
-        $timezone = new \DateTimeZone($parmaeterBag->get('user.timezone'));
+        $timezone = new \DateTimeZone($parameterBag->get('user.timezone'));
 
         $this->builder = new \App\Event\Builder\VObjectBuilder($timezone);
     }
