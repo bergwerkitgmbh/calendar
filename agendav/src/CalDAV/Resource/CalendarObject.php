@@ -38,7 +38,7 @@ class CalendarObject
     protected ?\App\Event $event;
     protected string $url;
     protected \App\CalDAV\Resource\Calendar $calendar;
-    protected string $etag;
+    protected string|null $etag = null;
 
     public function __construct(string $url, ?\App\Event $event = null)
     {
