@@ -22,7 +22,6 @@ namespace App\CalDAV\Resource;
  */
 
 use App\CalDAV\Resource\Calendar;
-use AgenDAV\Event;
 
 /**
  * Represents a calendar object (with iCalendar contents) that is placed
@@ -35,139 +34,73 @@ class CalendarObject
      */
     const DATA = '{urn:ietf:params:xml:ns:caldav}calendar-data';
     const ETAG = '{DAV:}getetag';
+    
+    protected \App\Event $event;
+    protected string $url;
+    protected \App\CalDAV\Resource\Calendar $calendar;
+    protected string $etag;
 
-    /**
-     * Contained event
-     *
-     * @var \AgenDAV\Event
-     */
-    protected $event;
-
-    /**
-     * URL of this object
-     *
-     * @var string
-     */
-    protected $url;
-
-    /**
-     * Calendar this object is stored at
-     *
-     * @var \AgenDAV\CalDAV\Resource\Calendar
-     */
-    protected $calendar;
-
-    /**
-     * Object Etag
-     *
-     * @var string
-     */
-    protected $etag;
-
-
-    /**
-     * @param string $url
-     * @param \AgenDAV\Event $event
-     */
-    public function __construct($url, Event $event = null)
+    public function __construct(string $url, ?\App\Event $event = null)
     {
         $this->url = $url;
         $this->event = $event;
     }
 
-    /*
-     * Getter for event
-     *
-     * @return AgenDAV\Event
-     */
-    public function getEvent()
+    // Getter for event
+    public function getEvent(): \App\Event
     {
         return $this->event;
     }
 
-    /*
-     * Setter for event
-     *
-     * @param AgenDAV\Event $event
-     */
-    public function setEvent($event)
+    // Setter for event
+    public function setEvent(\App\Event $event)
     {
         $this->event = $event;
         return $this;
     }
 
-    /*
-     * Getter for url
-     *
-     * @return string
-     */
-    public function getUrl()
+    // Getter for url
+    public function getUrl(): string
     {
         return $this->url;
     }
 
-    /*
-     * Setter for url
-     *
-     * @param string $url
-     */
-    public function setUrl($url)
+    // Setter for url
+    public function setUrl($url): \App\CalDAV\Resource\CalendarObject
     {
         $this->url = $url;
         return $this;
     }
 
-    /*
-     * Getter for calendar
-     *
-     * @return AgenDAV\CalDAV\Resource\Calendar
-     */
-    public function getCalendar()
+    // Getter for calendar
+    public function getCalendar(): \App\CalDAV\Resource\Calendar
     {
         return $this->calendar;
     }
 
-    /*
-     * Setter for calendar
-     *
-     * @param AgenDAV\CalDAV\Resource\Calendar $calendar
-     */
-    public function setCalendar(Calendar $calendar)
+    // Setter for calendar
+    public function setCalendar(Calendar $calendar): \App\CalDAV\Resource\CalendarObject
     {
         $this->calendar = $calendar;
         return $this;
     }
 
-    /*
-     * Getter for etag
-     *
-     * @return string|null
-     */
-    public function getEtag()
+    // Getter for etag
+    public function getEtag(): string|null
     {
         return $this->etag;
     }
 
-    /*
-     * Setter for etag
-     *
-     * @param string|null $etag
-     */
-    public function setEtag($etag)
+    // Setter for etag
+    public function setEtag($etag): CalendarObject
     {
         $this->etag = $etag;
         return $this;
     }
 
-    /**
-     * Gets all event instances for a range of dates. If the event is not
-     * recurrent, a single instance will be returned
-     *
-     * @param \DateTimeInterface $start
-     * @param \DateTimeInterface $end
-     * @return \AgenDAV\EventInstance[]
-     */
-    public function getEventInstances(\DateTimeInterface $start, \DateTimeInterface $end)
+    // Gets all event instances for a range of dates. If the event is not
+    // recurrent, a single instance will be returned
+    public function getEventInstances(\DateTimeInterface $start, \DateTimeInterface $end): array
     {
         $events = $this->getEvent()->expand(
             $start,
@@ -180,25 +113,15 @@ class CalendarObject
     }
 
 
-    /**
-     * Returns the event stored in this object as an iCalendar text resource
-     *
-     * @return string
-     */
-    public function getRenderedEvent()
+    // Returns the event stored in this object as an iCalendar text resource
+    public function getRenderedEvent(): string
     {
         return $this->getEvent()->render();
     }
 
 
-    /**
-     * Creates a new CalendarObject with a given UID
-     *
-     * @param \AgenDAV\CalDAV\Resource\Calendar $calendar
-     * @param string $uid
-     * @return \AgenDAV\CalDAV\Resource\CalendarObject
-     */
-    public static function generateOnCalendar(Calendar $calendar, $uid)
+    // Creates a new CalendarObject with a given UID
+    public static function generateOnCalendar(Calendar $calendar, string $uid): \App\CalDAV\Resource\CalendarObject
     {
         $url = $calendar->getUrl() . $uid . '.ics';
 
