@@ -3,7 +3,6 @@
 namespace App\Controller;
 
 use App\Repository\CalDAVPrincipalRepository;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -13,29 +12,24 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Psr\Log\LoggerInterface;
 use App\Services\HttpClient;
 use App\Services\CaldavClient;
+use App\Controller\BaseController;
 
 
-class AuthenticationController extends AbstractController
+class AuthenticationController extends BaseController
 {
+    #[Route('/', methods: ['GET'], name: 'baseurl')]
+    public function redirectLogin(): Response
+    {
+        return $this->generateRedirect('login');
+    }
+
     #[Route('/login', methods: ['GET'], name: 'login')]
     public function getLogin(Request $request): Response
     {
         $request->getSession(); # init session
         return $this->render('login.html.twig', [
             'title' => 'AgenDAV Login',
-            'stylesheets' => [
-                'agendav.css',
-                'colorpicker.css',
-                'freeow.css',
-                'fullcalendar.css',
-                'fullcalendar.print.css',
-                'jquery-ui.css',
-                'jquery-ui.structure.css',
-                'jquery-ui.theme.css',
-                'jquery.qtip.css',
-                'jquery.timepicker.css',
-                'print.css',                
-            ],
+            'stylesheets' => ['agendav.css'],
         ]);
     }
 
@@ -54,10 +48,8 @@ class AuthenticationController extends AbstractController
 
         $user = $request->request->get('user');
         $password = $request->request->get('password');
-
-        if (empty($user) || empty($password)) {
-            $template_vars['error'] = 'messages.error_empty_fields';
-        } else {
+        
+        if ( $this->validateInput($request, ['user', 'password']) ) {
 
             $httpClientService->get()->setAuthentication($user, $password, $parameterBag->get('caldav.authmethod'));
             $caldavClient = $caldavClientService->get();
@@ -78,13 +70,17 @@ class AuthenticationController extends AbstractController
 
             if ($success === true) {
                 $logger->info( sprintf('User %s logged in from %s', $user, $request->getClientIp()) );
-                return new RedirectResponse( $this->generateUrl('calendars', []) );
+                return new RedirectResponse( $this->generateUrl('calendars.get', []) );
             } else {
                 $logger->info(
                     sprintf('Failed login for %s from %s', $user, $request->getClientIp())
                 );
                 $template_vars['error'] = 'messages.error_auth';
             }
+
+        } else {
+
+            $template_vars['error'] = 'messages.error_empty_fields';
         }
 
         return $this->render('login.html', $template_vars);
