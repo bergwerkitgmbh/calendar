@@ -29,22 +29,10 @@ use \App\CalDAV\Filter\TimeRange;
 
 class Client
 {
-    /** @type \AgenDAV\Http\Client   HTTP client used */
+    protected \App\Http\Client $http_client;
+    protected \App\XML\Toolkit $xml_toolkit;
+    protected \App\Event\Parser $event_parser;
 
-    protected $http_client;
-
-    /** @type \AgenDAV\XML\Toolkit XML toolkit  */
-    protected $xml_toolkit;
-
-    /** @type \AgenDAV\Event\Parser Event parser */
-    protected $event_parser;
-
-
-    /**
-     * @param \AgenDAV\Http\Client $http_client
-     * @param \AgenDAV\XML\Toolkit $xml_toolkit
-     * @param \AgenDAV\Event\Parser $event_parser
-     */
     public function __construct(
         \App\Http\Client $http_client,
         \App\XML\Toolkit $xml_toolkit,
@@ -56,14 +44,10 @@ class Client
         $this->event_parser = $event_parser;
     }
 
-    /**
-     * Checks if the HTTP client can access the configured base URL by
-     * sending an OPTIONS request. It will fail if a) provided credentials are
-     * not valid or b) can't find 'calendar-access' in the DAV header
-     *
-     * @return boolean
-     */
-    public function canAuthenticate()
+    // Checks if the HTTP client can access the configured base URL by
+    // sending an OPTIONS request. It will fail if a) provided credentials are
+    // not valid or b) can't find 'calendar-access' in the DAV header
+    public function canAuthenticate(): bool
     {
         try {
             $response = $this->http_client->request('OPTIONS', '');
@@ -76,14 +60,10 @@ class Client
             false !== strpos($response->getHeaderLine('DAV'), "calendar-access"));
     }
 
-    /**
-     * Retrieves DAV:current-user-principal for the current authenticated
-     * user
-     *
-     * @return string   Principal URL
-     * @throws \App\Exception\NotFound if no current-user-principal is returned
-     */
-    public function getCurrentUserPrincipal()
+    // Retrieves DAV:current-user-principal for the current authenticated user
+    // returns a Principal URL as string
+    // throws \App\Exception\NotFound if no current-user-principal is returned
+    public function getCurrentUserPrincipal(): string
     {
         $body = $this->xml_toolkit->generateRequestBody(
             'PROPFIND',
@@ -103,17 +83,10 @@ class Client
         return $result;
     }
 
-    /**
-     * Queries the CalDAV server for the calendar-home-set. It will be
-     * requested on the principal URL
-     *
-     * @param \AgenDAV\Data\Principal $principal User principal
-     *
-     * @return string Calendar home set for given principal
-     *
-     * @throws \AgenDAV\Exception\NotFound if no calendar-home-set is returned
-     */
-    public function getCalendarHomeSet(Principal $principal)
+    // Queries the CalDAV server for the calendar-home-set. It will be requested on the principal URL
+    // @return string Calendar home set for given principal
+    // @throws \AgenDAV\Exception\NotFound if no calendar-home-set is returned
+    public function getCalendarHomeSet(Principal $principal): string
     {
         $body = $this->xml_toolkit->generateRequestBody(
             'PROPFIND',
@@ -134,16 +107,11 @@ class Client
         return $result;
     }
 
+    // Gets the list of calendars accessible by current user on a given URL
+    // @param bool $recurse Whether to recurse (Depth: 1) or not (Depth: 0). Default to true
+    // @return array [url => Calendar]
 
-    /**
-     * Gets the list of calendars accessible by current user on a given URL
-     *
-     * @param string $url   URL
-     * @param bool $recurse Whether to recurse (Depth: 1) or not (Depth: 0).
-     *                       Default to true
-     * @return array        Associative array, [url => Calendar]
-     */
-    public function getCalendars($url, $recurse = true)
+    public function getCalendars(string $url, bool $recurse = true): array
     {
         $body = $this->xml_toolkit->generateRequestBody(
             'PROPFIND',
@@ -178,17 +146,9 @@ class Client
         return $calendars;
     }
 
-    /**
-     * Gets a calendar details
-     *
-     * @param string $url   URL
-     *
-     * @return Calendar
-     *
-     * @throws \AgenDAV\Exception\NotFound In case the server replies with a 2xx code but
-     *                                     no valid calendars are found
-     */
-    public function getCalendarByUrl($url)
+    // Gets a calendar details CalendarObject
+    // @throws \AgenDAV\Exception\NotFound In case the server replies with a 2xx code but no valid calendars are found
+    public function getCalendarByUrl(string $url): Calendar
     {
         $result = $this->getCalendars($url, false);
         if (count($result) === 0) {
@@ -199,12 +159,8 @@ class Client
         return current($result);
     }
 
-    /**
-     * Creates a calendar collection
-     *
-     * @param \AgenDAV\CalDAV\Resource\Calendar $calendar   Calendar that we want to create
-     * @return void
-     */
+    // Creates a calendar collection
+    // @param \App\CalDAV\Resource\Calendar $calendar  Calendar that we want to create
     public function createCalendar(Calendar $calendar)
     {
         $calendar_properties = $calendar->getWritableProperties();
@@ -217,12 +173,7 @@ class Client
         $this->http_client->request('MKCALENDAR', $calendar->getUrl(), $body);
     }
 
-    /**
-     * Modifies an existing calendar
-     *
-     * @param \AgenDAV\CalDAV\Resource\Calendar $calendar
-     * @return void
-     */
+    // Modifies an existing calendar
     public function updateCalendar(Calendar $calendar)
     {
         $calendar_properties = $calendar->getWritableProperties();
@@ -235,26 +186,17 @@ class Client
         $this->http_client->request('PROPPATCH', $calendar->getUrl(), $body);
     }
 
-    /**
-     * Deletes a calendar from the server
-     *
-     * @param \AgenDAV\CalDAV\Resource\Calendar $calendar
-     * @return void
-     */
+    // Deletes a calendar from the server
     public function deleteCalendar(Calendar $calendar)
     {
         $this->http_client->request('DELETE', $calendar->getUrl());
     }
 
-    /**
-     * Fetches all objects from a calendar that are in the range of [start, end)
-     *
-     * @param \App\CalDAV\Resource\Calendar $calendar
-     * @param string $start UTC start time filter, based on ISO8601: 20141120T230000Z
-     * @param string $end UTC end time filter, based on ISO8601: 20141121T230000Z
-     * @return array Array of CalendarObject
-     */
-    public function fetchObjectsOnCalendar(Calendar $calendar, $start, $end)
+    // Fetches all objects from a calendar that are in the range of [start, end)
+    // $start - UTC start time filter, based on ISO8601: 20141120T230000Z
+    // $end - UTC end time filter, based on ISO8601: 20141121T230000Z
+    // returns an Array of CalendarObject
+    public function fetchObjectsOnCalendar(Calendar $calendar, string $start, string $end): array
     {
         $time_range_filter = new TimeRange($start, $end);
         $xml_body = $this->xml_toolkit->generateRequestBody('REPORT-CALENDAR', $time_range_filter);
@@ -263,15 +205,10 @@ class Client
         return $this->buildObjectCollection($data, $calendar);
     }
 
-    /**
-     * Fetches the calendar object that has the specified UID
-     *
-     * @param \App\CalDAV\Resource\Calendar $calendar
-     * @param string $uid Calendar object UID
-     * @return \AgenDAV\CalDAV\Resource\CalendarObject
-     * @throws \AgenDAV\Exception\NotFound if calendar object is not found
-     */
-    public function fetchObjectByUid(Calendar $calendar, $uid)
+    // Fetches the calendar object that has the specified UID
+    // @throws \AgenDAV\Exception\NotFound if calendar object is not found
+    // $uid Calendar object UID
+    public function fetchObjectByUid(Calendar $calendar, string $uid): CalendarObject
     {
         $uid_filter = new Uid($uid);
         $xml_body = $this->xml_toolkit->generateRequestBody('REPORT-CALENDAR', $uid_filter);
@@ -289,13 +226,8 @@ class Client
         return $calendar_object;
     }
 
-    /**
-     * Puts an calendar object on the CalDAV server, inside its parent collection
-     *
-     * @param \AgenDAV\CalDAV\Resource\CalendarObject $calendar_object
-     * @return \GuzzleHttp\Psr7\Response
-     */
-    public function uploadCalendarObject(CalendarObject $calendar_object)
+    // Puts an calendar object on the CalDAV server, inside its parent collection
+    public function uploadCalendarObject(CalendarObject $calendar_object): \GuzzleHttp\Psr7\Response
     {
         $this->http_client->setContentTypeiCalendar();
 
@@ -313,14 +245,8 @@ class Client
         return $this->http_client->request('PUT', $url, $body);
     }
 
-    /**
-     * Deletes a calendar object from the CalDAV server
-     *
-     * @param CalendarObject $calendar_object
-     *
-     * @return \GuzzleHttp\Psr7\Response
-     */
-    public function deleteCalendarObject(CalendarObject $calendar_object)
+    // Deletes a calendar object from the CalDAV server
+    public function deleteCalendarObject(CalendarObject $calendar_object): \GuzzleHttp\Psr7\Response
     {
         $etag = $calendar_object->getEtag();
         $url = $calendar_object->getUrl();
@@ -332,14 +258,8 @@ class Client
         return $this->http_client->request('DELETE', $url);
     }
 
-    /**
-     * Sets an ACL on a calendar
-     *
-     * @param \AgenDAV\CalDAV\Resource\Calendar $calendar
-     * @param \AgenDAV\CalDAV\Share\ACL $acl
-     * @return \GuzzleHttp\Psr7\Response
-     */
-    public function applyACL(Calendar $calendar, ACL $acl)
+    // Sets an ACL on a calendar
+    public function applyACL(Calendar $calendar, ACL $acl): \GuzzleHttp\Psr7\Response
     {
         $url = $calendar->getUrl();
         $this->http_client->setContentTypeXML();
@@ -348,16 +268,13 @@ class Client
         return $this->http_client->request('ACL', $url, $body);
     }
 
-    /**
-     * Issues a PROPFIND and parses the response
-     *
-     * @param string $url   URL
-     * @param int $depth   Depth header
-     * @param string $body  Request body
-     *
-     * @return array key-value array, where keys are paths and properties are values
-     */
-    public function propfind($url, $depth, $body)
+    // Issues a PROPFIND and parses the response
+    // $url  URL as string
+    // $depth  Depth header integer
+    // $body  Request body string
+    // returns a key-value array, where keys are paths and properties are values
+
+    public function propfind(string $url, int $depth, string $body): array
     {
         $this->http_client->setHeader('Depth', $depth);
         $this->http_client->setContentTypeXML();
@@ -370,16 +287,13 @@ class Client
         return $result;
     }
 
-    /**
-     * Issues a REPORT and parses the response
-     *
-     * @param string $url   URL
-     * @param string $body   Request body
-     * @param int $depth Depth header for this request. Default value: 1
-     *
-     * @return array key-value array, where keys are paths and properties are values
-     */
-    public function report($url, $body, $depth = 1)
+    // Issues a REPORT and parses the response
+    // $url  URL string
+    // $body  Request body string
+    // $depth Depth header for this request as integer. Default value: 1
+    // returns key-value array, where keys are paths and properties are values
+
+    public function report(string $url, string $body, int $depth = 1): array
     {
         $this->http_client->setHeader('Depth', $depth);
         $this->http_client->setContentTypeXML();
@@ -391,17 +305,11 @@ class Client
         return $result;
     }
 
-
-
-    /**
-     * Converts a pre-parsed REPORT response to an array of CalendarObject
-     *
-     * @param array $raw_data Data returned by report()
-     * @param Calendar $calendar Calendar these objects come from
-     *
-     * @return CalendarObject[]
-     */
-    protected function buildObjectCollection(array $raw_data, Calendar $calendar)
+    // Converts a pre-parsed REPORT response to an array of CalendarObject
+    // $raw_data array of Data returned by report()
+    // $calendar Calendar these objects come from
+    // returns an array of CalendarObjects
+    protected function buildObjectCollection(array $raw_data, Calendar $calendar): array
     {
         $result = [];
 
