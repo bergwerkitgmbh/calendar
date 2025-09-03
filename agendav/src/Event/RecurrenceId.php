@@ -46,7 +46,7 @@ class RecurrenceId
      * Creates a new RecurrenceId from an iCalendar string
      *
      * @param string $recurrence_id_string
-     * @return \AgenDAV\Event\RecurrenceId
+     * @return \App\Event\RecurrenceId
      */
     public static function buildFromString($recurrence_id_string)
     {
