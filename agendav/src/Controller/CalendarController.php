@@ -15,6 +15,7 @@ use App\Services\Uuid;
 use App\Services\CaldavClient;
 use App\Services\CalendarFinder;
 use App\Services\Fractal;
+use App\Services\Acl;
 
 use League\Fractal\Resource\Collection;
 
@@ -68,8 +69,82 @@ class CalendarController extends BaseController
     }
 
     #[Route('/save', methods: ['POST'], name: 'calendars.save')]
-    public function saveCalendar(): Response
+    public function saveCalendar(
+        Request $request,
+        CaldavClient $caldavClientService,
+        ParameterBagInterface $parameterBag,
+        Acl $aclService,
+    ): Response
     {
-        return new Response('<h3>saveCalendar dummy<h3>');
+        if ( !$this->validateInput($request, ['calendar', 'displayname', 'calendar_color'])) {
+            return $this->generateError('missing fields');
+        }
+
+        $client = $caldavClientService->get();
+
+        $url = $request->get('calendar');
+        $calendar = new Calendar($url, [
+            Calendar::DISPLAYNAME => $request->get('displayname'),
+            Calendar::COLOR => $request->get('calendar_color'),
+        ]);
+
+        if ($parameterBag->get('calendar.sharing') === false) {
+            // Just send the changes to the server and return
+            $client->updateCalendar($calendar);
+            return $this->generateSuccess();
+        }
+
+        $shares_repository = $parameterBag->get('shares.repository'); # $app['shares.repository']
+        $user_principal_url = $request->getSession()->get('principal_url');
+        $current_user_principal = new \App\Entity\Principal($user_principal_url);
+
+        if ( (boolean) $request->get('is_owned') === false) {
+            $share = $shares_repository->getSourceShare(
+                $calendar,
+                $current_user_principal
+            );
+
+            $share->setProperty(Calendar::DISPLAYNAME, $request->get('displayname'));
+            $share->setProperty(Calendar::COLOR, $request->get('calendar_color'));
+            $shares_repository->save($share);
+
+            return $this->generateSuccess();
+        }
+
+        // Update shares for calendar owned by current user
+        $post_shares = [ 'with' => [], 'rw' => [] ];
+        if ($request->get('shares', false)) {
+            $shares = $request->get('shares');
+            $post_shares['with'] = $shares['with'];
+            $post_shares['rw'] = $shares['rw'];
+        }
+        $current_shares = $shares_repository->getSharesOnCalendar($calendar);
+        $new_shares = \App\Entity\Share::buildFromInput(
+            $post_shares['with'],
+            $post_shares['rw'],
+            $user_principal_url,
+            $url
+        );
+
+        $shares_diff = new \App\Data\Helper\SharesDiff($current_shares);
+        $shares_diff->decide($new_shares);
+        $acl = $aclService->get();
+
+        foreach($shares_diff->getKeptShares() as $kept_share) {
+            $shares_repository->save($kept_share);
+            $acl->addGrant(
+                $kept_share->getWith(),
+                $kept_share->isWritable() ? 'read-write' : 'read-only'
+            );
+        }
+
+        foreach($shares_diff->getMarkedForRemoval() as $removed_share) {
+            $shares_repository->remove($removed_share);
+        }
+
+        $client->applyACL($calendar, $acl);
+        $client->updateCalendar($calendar);
+
+        return $this->generateSuccess();
     }
 }
