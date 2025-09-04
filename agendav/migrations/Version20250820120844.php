@@ -23,7 +23,7 @@ final class Version20250820120844 extends AbstractMigration
         $this->addSql('CREATE TABLE preference (username VARCHAR(255) NOT NULL, options JSON NOT NULL, PRIMARY KEY(username))');
         $this->addSql('CREATE TABLE principal (id SERIAL NOT NULL, url VARCHAR(255) NOT NULL, displayname VARCHAR(255) NOT NULL, email VARCHAR(255) NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE session (id SERIAL NOT NULL, sess_id VARCHAR(128) NOT NULL, sess_data BYTEA NOT NULL, sess_lifetime INT NOT NULL, sess_time INT NOT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE TABLE share (id SERIAL NOT NULL, sid INT NOT NULL, owner VARCHAR(255) NOT NULL, calendar VARCHAR(255) NOT NULL, share_with VARCHAR(255) NOT NULL, options TEXT NOT NULL, rw BOOLEAN NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE share (sid SERIAL NOT NULL, owner VARCHAR(255) NOT NULL, calendar VARCHAR(255) NOT NULL, share_with VARCHAR(255) NOT NULL, options JSON NOT NULL, rw BOOLEAN NOT NULL, PRIMARY KEY(sid))');
     }
 
     public function down(Schema $schema): void
