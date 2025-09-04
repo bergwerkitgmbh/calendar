@@ -3,6 +3,8 @@
 namespace App\Repository;
 
 use App\Entity\Principal;
+use App\Services\CaldavClient;
+use App\Services\XMLToolkit;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -11,33 +13,68 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PrincipalRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
+    private $caldavClient;
+    private $xmlToolkit;
+
+    public function __construct(
+        ManagerRegistry $registry,
+        CaldavClient $caldavClientService,
+        XMLToolkit $xmlToolkitService,
+    )
     {
         parent::__construct($registry, Principal::class);
+        $this->xmlToolkit = $xmlToolkitService->get();
+        $this->caldavClient = $caldavClientService->get();
     }
 
-    //    /**
-    //     * @return Principal[] Returns an array of Principal objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('p.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    public function get($url)
+    {
+        $body = $this->xmlToolkit->generateRequestBody(
+            'PROPFIND',
+            [ '{DAV:}displayname' ]
+        );
 
-    //    public function findOneBySomeField($value): ?Principal
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        $properties = $this->caldavClient->propfind($url, 0, $body);
+
+        $result = new Principal($url);
+
+        if (isset($properties[Principal::DISPLAYNAME])) {
+            $result->setDisplayName($properties[Principal::DISPLAYNAME]);
+        }
+
+        if (isset($properties[$this->email_attribute])) {
+            $result->setEmail($properties[$this->email_attribute]);
+        }
+
+        return $result;
+    }
+
+    public function search($filter)
+    {
+        $result = [];
+
+        $principal_property_search_filter = new \App\CalDAV\Filter\PrincipalPropertySearch($filter);
+
+        $body = $this->xmlToolkit->generateRequestBody(
+            'REPORT-PRINCIPAL-SEARCH',
+            $principal_property_search_filter
+        );
+
+        $response = $this->caldavClient->report('', $body, 0);
+
+        foreach ($response as $url => $properties) {
+            $principal = new Principal($url);
+            if (isset($properties[Principal::DISPLAYNAME])) {
+                $principal->setDisplayName($properties[Principal::DISPLAYNAME]);
+            }
+
+            if (isset($properties[$this->email_attribute])) {
+                $principal->setEmail($properties[$this->email_attribute]);
+            }
+
+            $result[$url] = $principal;
+        }
+
+        return $result;
+    }
 }

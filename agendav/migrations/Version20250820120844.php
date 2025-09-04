@@ -21,7 +21,7 @@ final class Version20250820120844 extends AbstractMigration
     {
         // this up() migration is auto-generated, please modify it to your needs
         $this->addSql('CREATE TABLE preference (username VARCHAR(255) NOT NULL, options JSON NOT NULL, PRIMARY KEY(username))');
-        $this->addSql('CREATE TABLE principal (id SERIAL NOT NULL, url VARCHAR(255) NOT NULL, displayname VARCHAR(255) NOT NULL, email VARCHAR(255) NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE TABLE principal (url VARCHAR(255) NOT NULL, displayname VARCHAR(255) NOT NULL, email VARCHAR(255) NOT NULL, PRIMARY KEY(url))');
         $this->addSql('CREATE TABLE session (id SERIAL NOT NULL, sess_id VARCHAR(128) NOT NULL, sess_data BYTEA NOT NULL, sess_lifetime INT NOT NULL, sess_time INT NOT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE TABLE share (sid SERIAL NOT NULL, owner VARCHAR(255) NOT NULL, calendar VARCHAR(255) NOT NULL, share_with VARCHAR(255) NOT NULL, options JSON NOT NULL, rw BOOLEAN NOT NULL, PRIMARY KEY(sid))');
     }
