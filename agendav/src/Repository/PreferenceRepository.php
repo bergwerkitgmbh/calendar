@@ -16,7 +16,7 @@ class PreferenceRepository extends ServiceEntityRepository
 {
     private ParameterBagInterface $paramBag;
     private EntityManagerInterface $entityManager;
-    private Preference $userPreference;
+    private Preference|null $userPreference = null;
 
     public function __construct(
         ManagerRegistry $registry,
@@ -34,7 +34,7 @@ class PreferenceRepository extends ServiceEntityRepository
     // retrieves the prefereces as a Prefernce Object of given username
     public function fetchPreferences(string $username)
     {
-        $prefs = $this->createQueryBuilder('p')
+        $this->userPreference = $this->createQueryBuilder('p')
             ->andWhere('p.username = :name')
             ->setParameter('name', $username)
             ->getQuery()
@@ -42,7 +42,7 @@ class PreferenceRepository extends ServiceEntityRepository
         ;
 
         // if user is not found in DB, go with the default values
-        if (is_null($prefs)) {
+        if (is_null( $this->userPreference )) {
             $prefs = [
                 'language'           => $this->paramBag->get('defaults.language'),
                 'default_calendar'   => null,
@@ -56,15 +56,18 @@ class PreferenceRepository extends ServiceEntityRepository
                 'list_days'          => $this->paramBag->get('defaults.list_days'),
                 'default_view'       => $this->paramBag->get('defaults.default_view'),
             ];
+
+            $this->userPreference = new Preference ($username, $prefs);            
         }
 
-        $this->userPreference = new Preference ($username, $prefs);
+
         $this->persistPreferences();
     }
 
     public function persistPreferences()
     {
         $this->entityManager->persist( $this->userPreference );
+        $this->entityManager->flush();
     }
 
     public function setOption(string $option, string $value)
@@ -76,5 +79,10 @@ class PreferenceRepository extends ServiceEntityRepository
     public function getOption(string $option): string
     {
         return $this->userPreference->getOption($option);
+    }
+
+    public function getPreference()
+    {
+        return $this->userPreference;
     }
 }
