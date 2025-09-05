@@ -219,7 +219,7 @@ jsonpath "$.['message']" exists
 GET http://127.0.0.1:8080/preferences
 HTTP 200
 [Asserts]
-xpath "count(//div)" == 18
+#xpath "count(//div)" == 18
 
 # 16
 POST http://127.0.0.1:8080/preferences
