@@ -28,7 +28,7 @@ class Preference
     { $this->username = $username; }
 
 
-    public function getOption(string $key): string
+    public function getOption(string $key): string|null
     { return $this->options[$key]; }
 
     public function setOption(string $key, string $value)
@@ -38,6 +38,10 @@ class Preference
     public function getAllOptions(): array
     { return $this->options; }
 
-    public function setAllOptions(array $options)
-    { $this->options = $options; }
+    public function setMultipleOptions(array $options)
+    {
+        foreach($options as $option => $value) {
+            $this->setOption($option, $value);
+        }
+    }
 }
