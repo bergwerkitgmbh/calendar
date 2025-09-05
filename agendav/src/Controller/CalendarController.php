@@ -11,6 +11,7 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use App\Controller\BaseController;
 use App\CalDAV\Resource\Calendar;
 use App\Data\Transformer\CalendarTransformer;
+use App\Repository\ShareRepository;
 use App\Services\Uuid;
 use App\Services\CaldavClient;
 use App\Services\CalendarFinder;
@@ -31,15 +32,6 @@ class CalendarController extends BaseController
         $collection = new Collection($calendars, new CalendarTransformer($current_user_principal), 'calendars');
 
         return new JsonResponse( $fractal->get()->createData($collection)->toArray() );
-
-        /*
-        return $this->render('calendar.html.twig', [
-            'title'     => 'Calendars',
-            'logo'      => $parameterBag->get('site.logo'),
-            'footer'    => $parameterBag->get('site.footer'),
-            'scripts' => ['app.js'],
-        ]);
-        */
     }
 
     #[Route('', methods: ['POST'], name: 'calendars.create')]
@@ -63,9 +55,19 @@ class CalendarController extends BaseController
     }
 
     #[Route('/delete', methods: ['POST'], name: 'calendars.delete')]
-    public function deleteCalendar(): Response
+    public function deleteCalendar(Request $request, CaldavClient $caldavClientService): Response
     {
-        return new Response('<h3>deleteCalendar dummy<h3>');
+        // validate request
+        if ( !$this->validateInput($request, ['calendar'])) {
+            return $this->generateError('missing fields');
+        }
+
+        $calendar = new Calendar($request->get('calendar'));
+
+        // Proceed to remove calendar from CalDAV server
+        $caldavClientService->get()->deleteCalendar($calendar);
+
+        return $this->generateSuccess($calendar->getUrl());
     }
 
     #[Route('/save', methods: ['POST'], name: 'calendars.save')]
@@ -74,6 +76,7 @@ class CalendarController extends BaseController
         CaldavClient $caldavClientService,
         ParameterBagInterface $parameterBag,
         Acl $aclService,
+        ShareRepository $sharesRepository
     ): Response
     {
         if ( !$this->validateInput($request, ['calendar', 'displayname', 'calendar_color'])) {
@@ -94,19 +97,18 @@ class CalendarController extends BaseController
             return $this->generateSuccess();
         }
 
-        $shares_repository = $parameterBag->get('shares.repository'); # $app['shares.repository']
         $user_principal_url = $request->getSession()->get('principal_url');
         $current_user_principal = new \App\Entity\Principal($user_principal_url);
 
-        if ( (boolean) $request->get('is_owned') === false) {
-            $share = $shares_repository->getSourceShare(
+        if ( $request->get('is_owned', false) ) {
+            $share = $sharesRepository->getSourceShare(
                 $calendar,
                 $current_user_principal
             );
 
             $share->setProperty(Calendar::DISPLAYNAME, $request->get('displayname'));
             $share->setProperty(Calendar::COLOR, $request->get('calendar_color'));
-            $shares_repository->save($share);
+            $sharesRepository->save($share);
 
             return $this->generateSuccess();
         }
@@ -118,8 +120,8 @@ class CalendarController extends BaseController
             $post_shares['with'] = $shares['with'];
             $post_shares['rw'] = $shares['rw'];
         }
-        $current_shares = $shares_repository->getSharesOnCalendar($calendar);
-        $new_shares = \App\Entity\Share::buildFromInput(
+        $current_shares = $sharesRepository->getSharesOnCalendar($calendar);
+        $new_shares = \App\Repository\ShareRepository::buildFromInput(
             $post_shares['with'],
             $post_shares['rw'],
             $user_principal_url,
@@ -131,7 +133,7 @@ class CalendarController extends BaseController
         $acl = $aclService->get();
 
         foreach($shares_diff->getKeptShares() as $kept_share) {
-            $shares_repository->save($kept_share);
+            $sharesRepository->save($kept_share);
             $acl->addGrant(
                 $kept_share->getWith(),
                 $kept_share->isWritable() ? 'read-write' : 'read-only'
@@ -139,7 +141,7 @@ class CalendarController extends BaseController
         }
 
         foreach($shares_diff->getMarkedForRemoval() as $removed_share) {
-            $shares_repository->remove($removed_share);
+            $sharesRepository->remove($removed_share);
         }
 
         $client->applyACL($calendar, $acl);
