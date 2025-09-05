@@ -30,19 +30,19 @@ use App\Data\Share;
 
 class SharesDiff
 {
-    /** @var \App\Data\Share[] */
+    /** @var \App\Entity\Share[] */
     protected $keep;
 
-    /** @var \App\Data\Share[] */
+    /** @var \App\Entity\Share[] */
     protected $remove;
 
-    /** @var \App\Data\Share[] */
+    /** @var \App\Entity\Share[] */
     protected $current_shares;
 
     /**
      * Creates empty lists on $keep and $remove
      *
-     * @param \App\Data\Share[] $current_shares Current list of shares
+     * @param \App\Entity\Share[] $current_shares Current list of shares
      */
     public function __construct(Array $current_shares)
     {
@@ -56,7 +56,7 @@ class SharesDiff
      * kept, and those that are not present on input anymore, so they should
      * be removed.
      *
-     * @param \App\Data\Share[] $input
+     * @param \App\Entity\Share[] $input
      * @return void
      */
     public function decide(Array $input)
@@ -98,7 +98,7 @@ class SharesDiff
     /**
      * Get existing shares that need to be kept and also new ones
      *
-     * @return \App\Data\Share[]
+     * @return \App\Entity\Share[]
      */
     public function getKeptShares()
     {
@@ -108,7 +108,7 @@ class SharesDiff
     /**
      * Get shares that have to be deleted
      *
-     * @return \App\Data\Share[]
+     * @return \App\Entity\Share[]
      */
     public function getMarkedForRemoval()
     {
