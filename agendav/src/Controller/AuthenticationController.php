@@ -87,9 +87,15 @@ class AuthenticationController extends BaseController
     }
 
     #[Route('/logout', methods: ['GET'], name: 'logout')]
-    public function getLogout(): Response
+    public function getLogout(Request $request, ParameterBagInterface $parameterBag): Response
     {
-        return new Response('<h3>getLogout dummy<h3>');
-    }
+        $request->getSession()->clear();
 
+        if ( !empty($parameterBag->get('logout.redirection')) ) {
+            $route = $parameterBag->get('logout.redirection');
+            return new RedirectResponse( $this->generateUrl($route, []) );
+        }
+
+        return new RedirectResponse( $this->generateUrl('login', []) );
+    }
 }
