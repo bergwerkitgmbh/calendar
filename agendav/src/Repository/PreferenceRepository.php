@@ -16,7 +16,7 @@ class PreferenceRepository extends ServiceEntityRepository
 {
     private ParameterBagInterface $paramBag;
     private EntityManagerInterface $entityManager;
-    private Preference|null $userPreference = null;
+    private Preference $userPreference;
 
     public function __construct(
         ManagerRegistry $registry,
@@ -81,7 +81,7 @@ class PreferenceRepository extends ServiceEntityRepository
         return $this->userPreference->getOption($option);
     }
 
-    public function getPreference()
+    public function getPreference(): Preference
     {
         return $this->userPreference;
     }
