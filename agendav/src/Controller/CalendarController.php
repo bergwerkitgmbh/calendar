@@ -38,7 +38,7 @@ class CalendarController extends BaseController
     public function postCalendar(Request $request, Uuid $uuid_service, CaldavClient $caldavClient): Response
     {
         if ( !$this->validateInput($request, ['displayname', 'calendar_color'])) {
-            return $this->generateError('missing fields');
+            return $this->generateError('messages.error_empty_fields');
         }
 
         $calendar_home_set = $request->getSession()->get('calendar_home_set');
@@ -59,7 +59,7 @@ class CalendarController extends BaseController
     {
         // validate request
         if ( !$this->validateInput($request, ['calendar'])) {
-            return $this->generateError('missing fields');
+            return $this->generateError('messages.error_empty_fields');
         }
 
         $calendar = new Calendar($request->get('calendar'));
@@ -80,7 +80,7 @@ class CalendarController extends BaseController
     ): Response
     {
         if ( !$this->validateInput($request, ['calendar', 'displayname', 'calendar_color'])) {
-            return $this->generateError('missing fields');
+            return $this->generateError('messages.error_empty_fields');
         }
 
         $client = $caldavClientService->get();

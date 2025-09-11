@@ -302,20 +302,20 @@ class EventController extends BaseController
     {
         // validate nessecary fields
         if ( !$this->validateInput($request, ['calendar','summary','timezone','start','end']) ) {
-            return $this->generateError('missing fields');
+            return $this->generateException('messages.error_empty_fields');
         }
 
         // check if request aims to modify an existing calendar and validate the request
         $request_is_modification = !empty($request->get('uid'));
         if ( $request_is_modification && !$this->validateInput($request, ['etag','original_calendar']) ) {
-            return $this->generateError('missing fields');
+            return $this->generateException('messages.error_empty_fields');
         }
 
         // Check if end >= start
         $start = DateHelper::frontEndToDateTime($request->get('start'), new \DateTimeZone('UTC'));
         $end = DateHelper::frontEndToDateTime($request->get('end'), new \DateTimeZone('UTC'));
         if ($end < $start) {
-            return $this->generateError('check start and end fields');
+            return $this->generateException('messages.error_invalidinput');
         }
 
         // validate values nessecary to modify an existing event
