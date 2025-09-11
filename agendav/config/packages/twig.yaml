@@ -1,5 +1,19 @@
 twig:
     file_name_pattern: '*.twig'
+    globals:
+        envitonment: 'dev'
+        title: 'Bergwerk Calendar DEV'
+        logo: 'agendav_100transp.png'
+        favicon: 'favicon.ico'
+        footer: ''
+        stylesheets:
+            - 'agendav.css'
+        print_stylesheets:
+            - 'print.css'
+        scripts:
+            - 'app.js'
+        lang: ''
+        csrf_token: 'token'
 
 when@test:
     twig:
