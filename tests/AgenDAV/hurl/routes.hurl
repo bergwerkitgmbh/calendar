@@ -20,7 +20,7 @@ user: user
 password: pass
 login: Log in
 HTTP 302
-Location: /calendars
+Location: /
 
 # 04 create a test calendar
 POST http://127.0.0.1:8080/calendars
@@ -149,8 +149,6 @@ HTTP 200
 [Asserts]
 jsonpath "$.['result']" exists
 jsonpath "$.['message']" exists
-
-
 
 # 10 event/resize
 POST http://127.0.0.1:8080/events/resize
