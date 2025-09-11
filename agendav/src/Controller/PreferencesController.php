@@ -84,6 +84,6 @@ class PreferencesController extends BaseController
         $preferences->setUsername($username);
         $preferenceRepository->persistPreferences();
 
-        return new RedirectResponse( $this->generateUrl('baseurl', []) );
+        return new RedirectResponse( $this->generateUrl('calendar', []) );
     }
 }

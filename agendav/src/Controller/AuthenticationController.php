@@ -17,20 +17,23 @@ use App\Controller\BaseController;
 
 class AuthenticationController extends BaseController
 {
-    #[Route('/', methods: ['GET'], name: 'baseurl')]
-    public function redirectLogin(): Response
+    #[Route('/', methods: ['GET'], name: 'calendar')]
+    public function redirectLogin(Request $request): Response
     {
-        return $this->generateRedirect('login');
+        $username = $request->getSession()->get('username');
+
+        if ( isset($username) ) {
+            return $this->render('calendar.html.twig');
+        }
+
+        return new RedirectResponse( $this->generateUrl('login', []) );
     }
 
     #[Route('/login', methods: ['GET'], name: 'login')]
     public function getLogin(Request $request): Response
     {
         $request->getSession(); # init session
-        return $this->render('login.html.twig', [
-            'title' => 'AgenDAV Login',
-            'stylesheets' => ['agendav.css'],
-        ]);
+        return $this->render('login.html.twig', []);
     }
 
     #[Route('/login', methods: ['POST'])]
@@ -70,7 +73,14 @@ class AuthenticationController extends BaseController
 
             if ($success === true) {
                 $logger->info( sprintf('User %s logged in from %s', $user, $request->getClientIp()) );
-                return new RedirectResponse( $this->generateUrl('calendars.get', []) );
+
+                return new RedirectResponse(
+                    $this->generateUrl(
+                        'calendar',
+                        []
+                    )
+                );
+
             } else {
                 $logger->info(
                     sprintf('Failed login for %s from %s', $user, $request->getClientIp())
