@@ -13,12 +13,11 @@ use Psr\Log\LoggerInterface;
 use App\Services\HttpClient;
 use App\Services\CaldavClient;
 use App\Controller\BaseController;
-use App\Repository\PreferenceRepository;
 
 class AuthenticationController extends BaseController
 {
     #[Route('/', methods: ['GET'], name: 'calendar')]
-    public function displayCalendar(Request $request, PreferenceRepository $preferenceRepository): Response
+    public function displayCalendar(Request $request): Response
     {
         $username = $request->getSession()->get('username');
 

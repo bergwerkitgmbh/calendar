@@ -8,9 +8,9 @@
 /db_data
 /agendav/var/*
 /agendav/vendor/
-/agendav/assets/artwork
+
+/agendav/assets/node_modules
+/agendav/assets/compiled
 /agendav/assets/css
-/agendav/assets/img
 /agendav/assets/js
 /agendav/assets/templates
-/agendav/assets/node_modules

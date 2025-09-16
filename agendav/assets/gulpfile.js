@@ -8,7 +8,7 @@ const dust = require('gulp-dust');
 async function buildTemplates() {
     src('./source/templates/*.dust')
     .pipe(dust({ variable: 'data' }))
-    .pipe(dest('./templates'));
+    .pipe(dest('./compiled/templates'));
 };
 
 async function buildCSS() {
@@ -19,7 +19,7 @@ async function buildCSS() {
     ])
     .pipe(less())
     .pipe(cleanCSS())
-    .pipe(dest('./css'));
+    .pipe(dest('./compiled/css'));
 };
 
 async function buildJS() {
@@ -30,15 +30,7 @@ async function buildJS() {
         './source/templates/templates.js'
     ])
     .pipe(uglify())
-    .pipe(dest('./js'));
+    .pipe(dest('./compiled/js'));
 };
 
-async function copyImages() {
-    src('./source/img/**/*')
-    .pipe(dest('./img'));
-
-    src('./source/artwork/**/*')
-    .pipe(dest('./artwork'));
-}
-
-exports.default = parallel( buildTemplates, buildCSS, buildJS, copyImages );
+exports.default = parallel( buildTemplates, buildCSS, buildJS );
