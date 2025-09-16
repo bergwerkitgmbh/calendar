@@ -10,6 +10,6 @@ class KeepAliveController
     #[Route('/keepalive', methods: ['GET'])]
     public function getKeepAlive(): Response
     {
-        return new Response('<h3>getKeepAlive dummy<h3>');
+        return new Response('');
     }
 }

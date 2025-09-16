@@ -13,17 +13,17 @@ use Psr\Log\LoggerInterface;
 use App\Services\HttpClient;
 use App\Services\CaldavClient;
 use App\Controller\BaseController;
-
+use App\Repository\PreferenceRepository;
 
 class AuthenticationController extends BaseController
 {
     #[Route('/', methods: ['GET'], name: 'calendar')]
-    public function redirectLogin(Request $request): Response
+    public function displayCalendar(Request $request, PreferenceRepository $preferenceRepository): Response
     {
         $username = $request->getSession()->get('username');
 
         if ( isset($username) ) {
-            return $this->render('calendar.html.twig');
+            return $this->render('calendar.html.twig', []);
         }
 
         return new RedirectResponse( $this->generateUrl('login', []) );
@@ -32,8 +32,13 @@ class AuthenticationController extends BaseController
     #[Route('/login', methods: ['GET'], name: 'login')]
     public function getLogin(Request $request): Response
     {
-        $request->getSession(); # init session
-        return $this->render('login.html.twig', []);
+        $username = $request->getSession()->get('username'); # init session
+
+        if ( isset($username) ) {
+            return new RedirectResponse( $this->generateUrl('calendar', []) );
+        }
+
+        return $this->render('login.html.twig');
     }
 
     #[Route('/login', methods: ['POST'])]

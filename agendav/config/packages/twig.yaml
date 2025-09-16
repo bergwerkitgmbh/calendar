@@ -1,6 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
     globals:
+        #variables
         envitonment: 'dev'
         title: 'Bergwerk Calendar DEV'
         logo: 'agendav_100transp.png'
@@ -14,6 +15,8 @@ twig:
             - 'app.js'
         lang: ''
         csrf_token: 'token'
+        #Services
+        AgendavTranslator: '@App\Services\AgendavTranslator'
 
 when@test:
     twig:

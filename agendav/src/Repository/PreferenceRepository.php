@@ -34,7 +34,7 @@ class PreferenceRepository extends ServiceEntityRepository
     // retrieves the prefereces as a Prefernce Object of given username
     public function fetchPreferences(string $username)
     {
-        $this->userPreference = $this->createQueryBuilder('p')
+        $prefs = $this->createQueryBuilder('p')
             ->andWhere('p.username = :name')
             ->setParameter('name', $username)
             ->getQuery()
@@ -42,8 +42,8 @@ class PreferenceRepository extends ServiceEntityRepository
         ;
 
         // if user is not found in DB, go with the default values
-        if (is_null( $this->userPreference )) {
-            $prefs = [
+        if (is_null( $prefs )) {
+            $prefs = new Preference($username, [
                 'language'           => $this->paramBag->get('defaults.language'),
                 'default_calendar'   => null,
                 'hidden_calendars'   => [],
@@ -55,12 +55,9 @@ class PreferenceRepository extends ServiceEntityRepository
                 'show_now_indicator' => $this->paramBag->get('defaults.show_now_indicator'),
                 'list_days'          => $this->paramBag->get('defaults.list_days'),
                 'default_view'       => $this->paramBag->get('defaults.default_view'),
-            ];
-
-            $this->userPreference = new Preference ($username, $prefs);            
+            ]);
         }
-
-
+        $this->userPreference = $prefs;
         $this->persistPreferences();
     }
 
