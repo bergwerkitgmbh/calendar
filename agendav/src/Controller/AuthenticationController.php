@@ -13,16 +13,42 @@ use Psr\Log\LoggerInterface;
 use App\Services\HttpClient;
 use App\Services\CaldavClient;
 use App\Controller\BaseController;
+use App\Repository\PreferenceRepository;
+
 
 class AuthenticationController extends BaseController
 {
     #[Route('/', methods: ['GET'], name: 'calendar')]
-    public function displayCalendar(Request $request): Response
+    public function displayCalendar(
+        Request $request,
+        ?ParameterBagInterface $parameterBag,
+        ?PreferenceRepository $prefernceRepository
+    ): Response
     {
         $username = $request->getSession()->get('username');
 
         if ( isset($username) ) {
-            return $this->render('calendar.html.twig', []);
+
+            $site_config = [
+                'base_url' => $request->getBasePath(),
+                'base_app_url' => $request->getBaseUrl() . '/',
+                'agendav_version' => \App\Version::V,
+                'enable_calendar_sharing' => $parameterBag->get('calendar.sharing'),
+                'calendar_colors' => $parameterBag->get('calendar.colors'),
+                'default_calendar_color' => '#' . $parameterBag->get('calendar.colors')[0],
+                'show_public_caldav_url' => $parameterBag->get('caldav.publicurls'),
+            ];
+    
+            if ( $parameterBag->get('caldav.publicurls') ) {
+                $site_config['caldav_public_base_url'] = $parameterBag->get('caldav.baseurl.public');
+            }
+    
+            $preferences = $prefernceRepository->getPreference();
+
+            return $this->render('calendar.html.twig', [
+                'site_config' => $site_config,
+                'preferences' => $preferences,
+            ]);
         }
 
         return new RedirectResponse( $this->generateUrl('login', []) );
@@ -101,7 +127,10 @@ class AuthenticationController extends BaseController
     }
 
     #[Route('/logout', methods: ['GET'], name: 'logout')]
-    public function getLogout(Request $request, ParameterBagInterface $parameterBag): Response
+    public function getLogout(
+        Request $request,
+        ParameterBagInterface $parameterBag
+    ): Response
     {
         $request->getSession()->clear();
 
