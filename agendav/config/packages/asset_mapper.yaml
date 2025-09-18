@@ -8,6 +8,7 @@ framework:
             - assets/artwork
             - assets/font
             - assets/img
+            - assets/fullcalendar-locale
         missing_import_mode: strict
 
 when@prod:
