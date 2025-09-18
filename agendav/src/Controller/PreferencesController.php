@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 #[Route('/preferences')]
 class PreferencesController extends BaseController
 {
-    #[Route('', methods: ['GET'])]
+    #[Route('', methods: ['GET'], name: 'preferences.get')]
     public function getPreferences(
         PreferenceRepository $preferenceRepository,
         CalendarFinder $calendarFinderService,
@@ -52,7 +52,7 @@ class PreferencesController extends BaseController
         );
     }
 
-    #[Route('', methods: ['POST'], name: 'preferences')]
+    #[Route('', methods: ['POST'], name: 'preferences.post')]
     public function postPreferences(Request $request, PreferenceRepository $preferenceRepository): Response
     {
         // validate request

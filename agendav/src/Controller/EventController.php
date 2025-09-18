@@ -26,8 +26,12 @@ class EventController extends BaseController
     const ALLDAY_TO_ALLDAY = 3;
     const ALLDAY_TYPE = 1;
 
-    #[Route('/events', methods: ['GET'])]
-    public function getEvent(Request $request, CaldavClient $caldavClientService, Fractal $fractalService): Response
+    #[Route('/events', methods: ['GET'], name: 'events.get')]
+    public function getEvent(
+        Request $request,
+        CaldavClient $caldavClientService,
+        Fractal $fractalService
+    ): Response
     {
         // validate Request
         if ( !$this->validateInput($request, ['calendar', 'timezone', 'start', 'end']) ) {
@@ -93,7 +97,7 @@ class EventController extends BaseController
         return new JsonResponse($fractalService->get('PlainSerializer')->createData($collection)->toArray());
     }
 
-    #[Route('/eventbase', methods: ['GET'])]
+    #[Route('/eventbase', methods: ['GET'], name: 'events.base')]
     public function baseEvent(Request $request, CaldavClient $caldavClientService, Fractal $fractalService): Response
     {
         // validate Request
@@ -138,7 +142,7 @@ class EventController extends BaseController
         return new JsonResponse($fractalService->get('PlainSerializer')->createData($item)->toArray());
     }
 
-    #[Route('/events/drop', methods: ['POST'])]
+    #[Route('/events/drop', methods: ['POST'], name: 'events.drop')]
     public function dropEvent(Request $request, CaldavClient $caldavClientService): Response
     {
         // validate Request
@@ -216,7 +220,7 @@ class EventController extends BaseController
         ]);
     }
 
-    #[Route('/events/resize', methods: ['POST'])]
+    #[Route('/events/resize', methods: ['POST'], name: 'events.resize')]
     public function resizeEvent(Request $request, CaldavClient $caldavClientService): Response
     {
         // validate Request
@@ -260,7 +264,7 @@ class EventController extends BaseController
         ]);
     }
 
-    #[Route('/events/delete', methods: ['POST'])]
+    #[Route('/events/delete', methods: ['POST'], name: 'events.delete')]
     public function deleteEvent(Request $request, CaldavClient $caldavClientService): Response
     {
         // validate Request
@@ -297,7 +301,7 @@ class EventController extends BaseController
         return $this->generateSuccess();
     }
 
-    #[Route('/events/save', methods: ['POST'])]
+    #[Route('/events/save', methods: ['POST'], name: 'events.save')]
     public function saveEvent(Request $request, EventBuilder $builderService, CaldavClient $caldavClient): Response
     {
         // validate nessecary fields

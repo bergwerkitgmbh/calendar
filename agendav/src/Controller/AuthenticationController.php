@@ -43,7 +43,7 @@ class AuthenticationController extends BaseController
                 $site_config['caldav_public_base_url'] = $parameterBag->get('caldav.baseurl.public');
             }
     
-            $preferences = $prefernceRepository->getPreference();
+            $preferences = $prefernceRepository->getPreference()->getAllOptions();
 
             return $this->render('calendar.html.twig', [
                 'site_config' => $site_config,
@@ -66,7 +66,7 @@ class AuthenticationController extends BaseController
         return $this->render('login.html.twig');
     }
 
-    #[Route('/login', methods: ['POST'])]
+    #[Route('/login', methods: ['POST'], name: 'login.post')]
     public function postLogin(
         Request $request,
         ParameterBagInterface $parameterBag,
