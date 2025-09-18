@@ -10,9 +10,9 @@ twig:
         stylesheets:
             - 'agendav.css'
         print_stylesheets:
-            - 'print.css'
+            - 'agendav_print.css'
         scripts:
-            - 'app.js'
+            - 'agendav.js'
         lang: ''
         csrf_token: 'token'
         #Services
