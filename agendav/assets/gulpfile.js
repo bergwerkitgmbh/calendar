@@ -1,6 +1,7 @@
 const { src, dest, parallel } = require('gulp');
 const less = require('gulp-less');
 const cleanCSS = require('gulp-clean-css');
+const concat = require('gulp-concat');
 const uglify = require('gulp-uglify');
 const dust = require('gulp-dust');
 
@@ -29,6 +30,7 @@ async function buildJS() {
         './source/js/app/*.js',
         './source/templates/templates.js'
     ])
+    .pipe(concat('app.js'))
     .pipe(uglify())
     .pipe(dest('./compiled/js'));
 };
