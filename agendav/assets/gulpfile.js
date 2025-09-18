@@ -1,6 +1,7 @@
 const { src, dest, parallel } = require('gulp');
 const less = require('gulp-less');
 const cleanCSS = require('gulp-clean-css');
+const stripComments = require('gulp-strip-comments');
 const concat = require('gulp-concat');
 const uglify = require('gulp-uglify');
 const dust = require('gulp-dust');
@@ -17,15 +18,16 @@ async function buildCSS() {
         './source/less/agendav.less',
         './source/css/*.css',
     ])
+    .pipe(stripComments.text())
     .pipe(less())
-    .pipe(concat('agendav.css'))
     .pipe(cleanCSS())
+    .pipe(concat('agendav.css'))
     .pipe(dest('./compiled/css'));
 };
 
 async function buildPrintCSS() {
     src('./source/print-css/*.css')
-    .pipe(less())
+    .pipe(stripComments.text())
     .pipe(concat('agendav_print.css'))
     .pipe(cleanCSS())
     .pipe(dest('./compiled/css'));
@@ -38,6 +40,7 @@ async function buildJS() {
         './source/js/app/*.js',
         './source/templates/templates.js'
     ])
+    .pipe(stripComments())
     .pipe(concat('agendav.js'))
     .pipe(uglify())
     .pipe(dest('./compiled/js'));
