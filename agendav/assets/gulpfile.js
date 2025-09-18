@@ -16,9 +16,17 @@ async function buildCSS() {
     src([
         './source/less/agendav.less',
         './source/css/*.css',
-        './source/print-css/*.css'
     ])
     .pipe(less())
+    .pipe(concat('agendav.css'))
+    .pipe(cleanCSS())
+    .pipe(dest('./compiled/css'));
+};
+
+async function buildPrintCSS() {
+    src('./source/print-css/*.css')
+    .pipe(less())
+    .pipe(concat('agendav_print.css'))
     .pipe(cleanCSS())
     .pipe(dest('./compiled/css'));
 };
@@ -30,9 +38,9 @@ async function buildJS() {
         './source/js/app/*.js',
         './source/templates/templates.js'
     ])
-    .pipe(concat('app.js'))
+    .pipe(concat('agendav.js'))
     .pipe(uglify())
     .pipe(dest('./compiled/js'));
 };
 
-exports.default = parallel( buildTemplates, buildCSS, buildJS );
+exports.default = parallel( buildTemplates, buildCSS, buildPrintCSS, buildJS );
