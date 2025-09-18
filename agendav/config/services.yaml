@@ -134,7 +134,6 @@ parameters:
 
     # Array of Languages used by the Preferences Controller
     preferences.languages:
-        br: Brezhoneg
         ca: Català
         de_DE: Deutsch (Deutschland)
         en: English
