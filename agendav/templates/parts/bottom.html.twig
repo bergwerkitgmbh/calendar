@@ -2,11 +2,8 @@
 <div id="popup" class="freeow freeow-top-right"></div>
 
 
-<script language="JavaScript" type="text/javascript" src="{{ asset('app.js') }}"></script>
+<script language="JavaScript" type="text/javascript" src="{{ asset('agendav.js') }}"></script>
 
 
-{#% if load_fullcalendar_locale is defined and attribute(app, 'fullcalendar.languages')[app.translator.locale] is defined %}
-  {% set fullcalendar_locale = attribute(app, 'fullcalendar.languages')[app.translator.locale] %}
-  {% set locale_path = 'fullcalendar-locale/' ~ fullcalendar_locale ~ '.js' %}
-  <script language="JavaScript" type="text/javascript" src="{{ asset(locale_path) }}"></script>
-{% endif %#}
+<script language="JavaScript" type="text/javascript" src="{{ asset(app.locale ~ '.js') }}"></script>
+
