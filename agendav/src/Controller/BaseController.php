@@ -46,7 +46,6 @@ class BaseController extends AbstractController
         return new JsonResponse($result, $code, $this->headers);
     }
 
-
     // Generates an error message
     protected function generateError(string $message, int $code = 500): JsonResponse
     {

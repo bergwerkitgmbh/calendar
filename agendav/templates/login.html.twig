@@ -25,7 +25,7 @@
 
         <div class="loginform ui-corner-all">
             <form method="post" action="{{ path('login') }}" class="form-horizontal">
-                <input type="hidden" name="_token" value="{{ csrf_token('login') }}">
+                <input type="hidden" name="_token" value="{{ app.session.get('csrf_token') }}">
                 <div class="form-group">
                     <label class="col-sm-3 control-label" for="user">{% trans %}labels.username{% endtrans %}</label>
                     <div class="col-sm-9">

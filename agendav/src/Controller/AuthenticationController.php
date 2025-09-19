@@ -14,7 +14,7 @@ use App\Services\HttpClient;
 use App\Services\CaldavClient;
 use App\Controller\BaseController;
 use App\Repository\PreferenceRepository;
-
+use App\Services\Uuid;
 
 class AuthenticationController extends BaseController
 {
@@ -49,7 +49,7 @@ class AuthenticationController extends BaseController
     }
 
     #[Route('/login', methods: ['GET'], name: 'login')]
-    public function getLogin(Request $request): Response
+    public function getLogin( Request $request, Uuid $uid ): Response
     {
         $username = $request->getSession()->get('username'); # init session
 
@@ -57,25 +57,35 @@ class AuthenticationController extends BaseController
             return new RedirectResponse( $this->generateUrl('calendar', []) );
         }
 
-        return $this->render('login.html.twig');
+        // set a uuid as csrf token
+        $request->getSession()->set('csrf_token', $uid->generate());
+
+        return $this->render('login.html.twig', []);
     }
 
     #[Route('/login', methods: ['POST'], name: 'login.post')]
     public function postLogin(
         Request $request,
         ParameterBagInterface $parameterBag,
+        LoggerInterface $logger,
         HttpClient $httpClientService,
         CaldavClient $caldavClientService,
-        LoggerInterface $logger,
         CalDAVPrincipalRepository $caldavPrincipalRepository,
     ): Response
     {
         $success = false;
         $template_vars = [];
 
+        // check CSRF Token
+        if ( $request->request->get('_token') !== $request->getSession()->get('csrf_token') )
+        {
+            $template_vars['error'] = 'messages.error_denied';
+            return $this->render('login.html.twig', $template_vars);
+        }
+
         $user = $request->request->get('user');
         $password = $request->request->get('password');
-        
+
         if ( $this->validateInput($request, ['user', 'password']) ) {
 
             $httpClientService->get()->setAuthentication($user, $password, $parameterBag->get('caldav.authmethod'));
@@ -117,7 +127,7 @@ class AuthenticationController extends BaseController
             $template_vars['error'] = 'messages.error_empty_fields';
         }
 
-        return $this->render('login.html', $template_vars);
+        return $this->render('login.html.twig', $template_vars);
     }
 
     // protected by AuthMiddleware

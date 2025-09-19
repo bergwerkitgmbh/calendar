@@ -8,7 +8,7 @@
         </h1>
         <div class="preferences-container">
             <form method="post" id="prefs_form">
-                <input type="hidden" name="_token" value="{#{ csrf_token.getValue() }#}">
+                <input type="hidden" name="_token" value="{{ app.session.get('csrf_token') }}">
                 <div class="form-group">
                     <label for="language">
                         {% trans %}labels.language{% endtrans %}

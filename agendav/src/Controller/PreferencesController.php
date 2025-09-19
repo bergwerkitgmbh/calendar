@@ -69,6 +69,11 @@ class PreferencesController extends BaseController
             ])
         ) { return $this->generateException('messages.error_empty_fields'); }
 
+        if ( $request->request->get('_token') !== $request->getSession()->get('csrf_token') )
+        {
+            return $this->generateException('messages.error_denied');
+        }
+
         $username = $request->getSession()->get('username');
         $preferences = $preferenceRepository->getPreference();
         $preferences->setMultipleOptions([
