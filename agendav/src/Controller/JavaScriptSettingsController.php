@@ -12,6 +12,7 @@ use App\Repository\PreferenceRepository;
 
 class JavaScriptSettingsController extends AbstractController
 {
+    // protected by AuthMiddleware
     #[Route('/jssettings', methods: ['GET'], name: 'settings.js')]
     public function getJssettings(
         Request $request,

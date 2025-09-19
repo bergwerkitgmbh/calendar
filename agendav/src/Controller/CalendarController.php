@@ -23,6 +23,7 @@ use League\Fractal\Resource\Collection;
 #[Route('/calendars')]
 class CalendarController extends BaseController
 {
+    // protected by AuthMiddleware
     #[Route('', methods: ['GET'], name: 'calendars.get')]
     public function getCalendar(Request $request, CalendarFinder $calendarFinderService, Fractal $fractal): Response
     {
@@ -34,6 +35,7 @@ class CalendarController extends BaseController
         return new JsonResponse( $fractal->get()->createData($collection)->toArray() );
     }
 
+    // protected by AuthMiddleware
     #[Route('', methods: ['POST'], name: 'calendars.create')]
     public function postCalendar(Request $request, Uuid $uuid_service, CaldavClient $caldavClient): Response
     {
@@ -54,6 +56,7 @@ class CalendarController extends BaseController
         return $this->generateSuccess();
     }
 
+    // protected by AuthMiddleware
     #[Route('/delete', methods: ['POST'], name: 'calendars.delete')]
     public function deleteCalendar(Request $request, CaldavClient $caldavClientService): Response
     {
@@ -70,6 +73,7 @@ class CalendarController extends BaseController
         return $this->generateSuccess($calendar->getUrl());
     }
 
+    // protected by AuthMiddleware
     #[Route('/save', methods: ['POST'], name: 'calendars.save')]
     public function saveCalendar(
         Request $request,

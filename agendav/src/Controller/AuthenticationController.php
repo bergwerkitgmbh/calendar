@@ -18,6 +18,7 @@ use App\Repository\PreferenceRepository;
 
 class AuthenticationController extends BaseController
 {
+    // protected by AuthMiddleware 
     #[Route('/', methods: ['GET'], name: 'calendar')]
     public function displayCalendar(
         Request $request,
@@ -46,7 +47,6 @@ class AuthenticationController extends BaseController
             'preferences' => $preferences,
         ]);
     }
-
 
     #[Route('/login', methods: ['GET'], name: 'login')]
     public function getLogin(Request $request): Response
@@ -120,6 +120,7 @@ class AuthenticationController extends BaseController
         return $this->render('login.html', $template_vars);
     }
 
+    // protected by AuthMiddleware
     #[Route('/logout', methods: ['GET'], name: 'logout')]
     public function getLogout(
         Request $request,

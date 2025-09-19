@@ -26,6 +26,7 @@ class EventController extends BaseController
     const ALLDAY_TO_ALLDAY = 3;
     const ALLDAY_TYPE = 1;
 
+    // protected by AuthMiddleware
     #[Route('/events', methods: ['GET'], name: 'events.get')]
     public function getEvent(
         Request $request,
@@ -97,6 +98,7 @@ class EventController extends BaseController
         return new JsonResponse($fractalService->get('PlainSerializer')->createData($collection)->toArray());
     }
 
+    // protected by AuthMiddleware
     #[Route('/eventbase', methods: ['GET'], name: 'events.base')]
     public function baseEvent(Request $request, CaldavClient $caldavClientService, Fractal $fractalService): Response
     {
@@ -142,6 +144,7 @@ class EventController extends BaseController
         return new JsonResponse($fractalService->get('PlainSerializer')->createData($item)->toArray());
     }
 
+    // protected by AuthMiddleware
     #[Route('/events/drop', methods: ['POST'], name: 'events.drop')]
     public function dropEvent(Request $request, CaldavClient $caldavClientService): Response
     {
@@ -220,6 +223,7 @@ class EventController extends BaseController
         ]);
     }
 
+    // protected by AuthMiddleware
     #[Route('/events/resize', methods: ['POST'], name: 'events.resize')]
     public function resizeEvent(Request $request, CaldavClient $caldavClientService): Response
     {
@@ -264,6 +268,7 @@ class EventController extends BaseController
         ]);
     }
 
+    // protected by AuthMiddleware
     #[Route('/events/delete', methods: ['POST'], name: 'events.delete')]
     public function deleteEvent(Request $request, CaldavClient $caldavClientService): Response
     {
@@ -301,6 +306,7 @@ class EventController extends BaseController
         return $this->generateSuccess();
     }
 
+    // protected by AuthMiddleware
     #[Route('/events/save', methods: ['POST'], name: 'events.save')]
     public function saveEvent(Request $request, EventBuilder $builderService, CaldavClient $caldavClient): Response
     {

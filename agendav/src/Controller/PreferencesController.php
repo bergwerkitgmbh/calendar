@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 #[Route('/preferences')]
 class PreferencesController extends BaseController
 {
+    // protected by AuthMiddleware
     #[Route('', methods: ['GET'], name: 'preferences.get')]
     public function getPreferences(
         PreferenceRepository $preferenceRepository,
@@ -52,6 +53,7 @@ class PreferencesController extends BaseController
         );
     }
 
+    // protected by AuthMiddleware
     #[Route('', methods: ['POST'], name: 'preferences.post')]
     public function postPreferences(Request $request, PreferenceRepository $preferenceRepository): Response
     {
