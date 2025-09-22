@@ -2,19 +2,22 @@
 
 namespace App\Controller;
 
-use App\Repository\CalDAVPrincipalRepository;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use Symfony\Component\Translation\LocaleSwitcher;
 
 use Psr\Log\LoggerInterface;
+
 use App\Services\HttpClient;
 use App\Services\CaldavClient;
 use App\Controller\BaseController;
 use App\Repository\PreferenceRepository;
+use App\Repository\CalDAVPrincipalRepository;
 use App\Services\Uuid;
+
 
 class AuthenticationController extends BaseController
 {
@@ -23,7 +26,8 @@ class AuthenticationController extends BaseController
     public function displayCalendar(
         Request $request,
         ParameterBagInterface $parameterBag,
-        PreferenceRepository $prefernceRepository
+        PreferenceRepository $prefernceRepository,
+        LocaleSwitcher $localeSwitcher
     ): Response
     {
         $site_config = [
@@ -41,6 +45,9 @@ class AuthenticationController extends BaseController
         }
 
         $preferences = $prefernceRepository->getPreference()->getAllOptions();
+
+        // set localization to user preference
+        $localeSwitcher->setLocale($preferences['language']);
 
         return $this->render('calendar.html.twig', [
             'site_config' => $site_config,

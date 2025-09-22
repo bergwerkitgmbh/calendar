@@ -4,6 +4,11 @@
 
 <script language="JavaScript" type="text/javascript" src="{{ asset('agendav.js') }}"></script>
 
-
-<script language="JavaScript" type="text/javascript" src="{{ asset(app.locale ~ '.js') }}"></script>
-
+{# include the appropriate JS Translations #}
+{% if preferences.language is defined %}
+    <script language="JavaScript" type="text/javascript" src="{{ asset(preferences.language ~ '.js') }}"></script>
+{% elseif language is defined %}
+    <script language="JavaScript" type="text/javascript" src="{{ asset(language ~ '.js') }}"></script>
+{% else %}
+    <script language="JavaScript" type="text/javascript" src="{{ asset('en.js') }}"></script>
+{% endif %}

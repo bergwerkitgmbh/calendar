@@ -10,6 +10,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\Translation\LocaleSwitcher;
 
 #[Route('/preferences')]
 class PreferencesController extends BaseController
@@ -20,6 +21,7 @@ class PreferencesController extends BaseController
         PreferenceRepository $preferenceRepository,
         CalendarFinder $calendarFinderService,
         ParameterBagInterface $parameterBag,
+        LocaleSwitcher $localeSwitcher
     ): Response
     {
         $preferences = $preferenceRepository->getPreference();
@@ -30,6 +32,9 @@ class PreferencesController extends BaseController
             $key = $calendar->getUrl();
             $calendars_as_options[$key] = $calendar->getProperty(Calendar::DISPLAYNAME);
         }
+
+        // set localization to user preference
+        $localeSwitcher->setLocale($preferences->getOption('language'));
 
         return $this->render(
             'preferences.html.twig',
