@@ -4,7 +4,7 @@
 
 #### 1) Run Containers:
 
-Execute `docker compose up` in the projects main directory.
+Execute `docker compose up --build` in the projects main directory.
 
 #### 2) Asset Compilation:
 
@@ -15,7 +15,7 @@ Use this command to run it:
 
 If you don't have Docker at your disposal follow these steps:
 
-1. Make sure you have `Node-js` installed. Version 14 is recommended.
+1. Make sure you have `Node-js` installed. Version 14 was used in development.
 2. Install Gulp globally: `npm install --global gulp-cli`
 3. Run the `build_assets.sh` Script in `./agendav/assets`
 
@@ -33,6 +33,11 @@ This is done by using Symfony's CLI. The following instructions assume you run t
 ---
 
 The Project should now be running and AgenDAV can be accessed on port 8080 which can be changed inside the docker compose file.
+
+Two test account are set in IMAP.
+
+- user pass
+- user2 pass2
 
 
 

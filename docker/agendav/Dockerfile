@@ -25,7 +25,7 @@ RUN wget https://github.com/symfony-cli/symfony-cli/releases/download/v5.12.0/sy
     tar -xvf ./symfony-cli_linux_amd64.tar.gz && \
     rm symfony-cli_linux_amd64.tar.gz README.md LICENSE
 
-# Copy composer executable from the composer:latest docker image
+# Copy composer executable from the composer:latest
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 
 # Copy Configs and Init Script
