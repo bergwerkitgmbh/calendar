@@ -1,4 +1,12 @@
-# Asset Compilation:
+# AgenDAV - a CalDAV web client
+
+## Project Setup:
+
+#### 1) Run Containers:
+
+Execute `docker compose up` in the projects main directory.
+
+#### 2) Asset Compilation:
 
 Compilation is intended to be done with a docker container.
 Use this command to run it:
@@ -7,12 +15,30 @@ Use this command to run it:
 
 If you don't have Docker at your disposal follow these steps:
 
-1. Make sure you have `Node-js 14` installed.
+1. Make sure you have `Node-js` installed. Version 14 is recommended.
 2. Install Gulp globally: `npm install --global gulp-cli`
 3. Run the `build_assets.sh` Script in `./agendav/assets`
 
+#### 3) Database Migrations:
 
-# Application Routes:
+To ensure the application functions properly, the database migrations must be executed to prepare the database.
+This is done by using Symfony's CLI. The following instructions assume you run the project in a docker environment.
+
+1. Execute `docker compose exec agendav bash` to get shell access to the projects main container.
+
+2. Change into the applications main directory inside the container. `cd var/www/html`
+
+3. Run Symfony CLI with `./bin/console doctrine:migrations:migrate` to prepare the database.
+
+---
+
+The Project should now be running and AgenDAV can be accessed on port 8080 which can be changed inside the docker compose file.
+
+
+
+## Documentation:
+
+### Application Routes:
 
 Routes can be tested with Hurl. The tool can be downloaded [here](https://hurl.dev/docs/installation.html):
 
@@ -47,8 +73,6 @@ To run the tests install hurl and run `tests/AgenDAV/hurl/hurl_it.sh`.
 
 
 # Legacy Agendav Readme:
-
-# AgenDAV - CalDAV web client
 
 [![Maintenance mode](https://img.shields.io/badge/maintenance_mode-%F0%9F%9A%A7-grey.svg?labelColor=orange)](https://github.com/agendav/agendav/#maintenance-mode)
 [![Build Status](https://img.shields.io/github/workflow/status/agendav/agendav/CI/main)](https://github.com/agendav/agendav/actions)
