@@ -2,10 +2,10 @@
 
 namespace App\Services;
 
-// ACL factory
+// Translator
 class AgendavTranslator
 {
-    public function get($locale): array
+    public function get(string $locale): array
     {
         return require_once __DIR__ . '/../../translations/messages.' . $locale . '.php';
     }

@@ -4,14 +4,13 @@
 
     var AgenDAVConf = {{ site_config|json_encode|raw }};
     var AgenDAVUserPrefs = {{ preferences|json_encode|raw }};
-    var translations = {{ AgendavTranslator.get(app.locale)|json_encode|raw }};
+    var translations = {{ AgendavTranslator.get(preferences.language)|json_encode|raw }};
 
     function set_default_colorpicker_options() {
         $.fn.colorPicker.defaultColors = AgenDAVConf.calendar_colors;
     }
 
     var csrf_id = '_token';
-    {#var csrf_value = {{ csrf_token.getValue()|json_encode|raw }};#}
-    var csrf_value = '{{ csrf_token }}';
+    var csrf_value = '{{ app.session.get('csrf_token') }}';
 
 </script>

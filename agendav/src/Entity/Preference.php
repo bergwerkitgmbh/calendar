@@ -34,7 +34,6 @@ class Preference
     public function setOption(string $key, string $value)
     { $this->options[$key] = $value; }
 
-    // possibly unused, implement in repo if needed
     public function getAllOptions(): array
     { return $this->options; }
 

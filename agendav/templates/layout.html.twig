@@ -11,8 +11,8 @@
         {% endif %}
 
         {% if print_stylesheets is defined %}
-            {% for stylesheet in print_stylesheets %}
-            <link href="{{ asset(stylesheet) }}" rel="stylesheet" media="print" type="text/css" />
+            {% for print_stylesheet in print_stylesheets %}
+            <link href="{{ asset(print_stylesheet) }}" rel="stylesheet" media="print" type="text/css" />
             {% endfor %}
         {% endif %}
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
