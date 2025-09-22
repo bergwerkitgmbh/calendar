@@ -1,5 +1,6 @@
 FROM debian:trixie
 
+# configure APT package manager to be non-interactive
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Install Apache, PHP and other dependencies
@@ -24,17 +25,16 @@ RUN wget https://github.com/symfony-cli/symfony-cli/releases/download/v5.12.0/sy
     tar -xvf ./symfony-cli_linux_amd64.tar.gz && \
     rm symfony-cli_linux_amd64.tar.gz README.md LICENSE
 
-# Install composer
+# Copy composer executable from the composer:latest docker image
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
-
-# Set git name and email
-#RUN git config --global user.email "foo@bar.com" && git config --global user.name "baz"
 
 # Copy Configs and Init Script
 COPY 000-default.conf /etc/apache2/sites-available/000-default.conf
-#COPY init.sh /var/www/init.sh
-#RUN chmod u+x /var/www/init.sh
 
+COPY init.sh /var/www/init.sh
+RUN chmod u+x /var/www/init.sh
+
+# enable url rewriting
 RUN a2enmod rewrite
 
 ENTRYPOINT [ "/var/www/init.sh" ]

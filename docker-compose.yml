@@ -1,6 +1,6 @@
 services:
 
-  # Apache2 web server hosting AgenDAV
+  # Apache2 web server hosting the AgenDAV application
   agendav:
     build: ./docker/agendav/
     ports:
@@ -9,13 +9,13 @@ services:
       - agendav_pg
     volumes:
       - ./agendav:/var/www/html/
-      - ./docker/agendav/init.sh:/var/www/init.sh
     environment:
       DATABASE_URL: "postgresql://postgres:postgres@agendav_pg:5432/postgres?serverVersion=17&charset=utf8"
       APP_ENV: dev
       APP_SECRET: 3bf7f06ac351af330ff56abb29e0d119
 
-  # PostgreSQL database for agendav
+
+  # PostgreSQL database used by AgenDAV
   agendav_pg:
     image: postgres:17-alpine
     ports:
@@ -28,7 +28,8 @@ services:
     volumes:
       - ./db_data/agendav:/var/lib/postgresql/data
 
-  # Gulp for asset compilation
+
+  # Gulp container that is used for asset bundling
   gulp:
     build: ./docker/gulp/
     volumes:
@@ -36,6 +37,7 @@ services:
     command: ["sh", "build_assets.sh"]
     profiles:
       - disable # disable container from running by default
+
 
   # Apache2 web server hosting DAViCal
   davical:
@@ -55,7 +57,8 @@ services:
       ROOT_PGPASSWORD: 'postgres'
       DAVICAL_ADMIN_PASS: 'admin'
 
-  # PostgreSQL database for davical
+
+  # PostgreSQL database used by DAViCal
   davical_pg:
     image: postgres:15-alpine
     ports:
@@ -67,6 +70,7 @@ services:
       POSTGRES_PASSWORD: 'postgres'
     volumes:
       - ./db_data/davical:/var/lib/postgresql/data
+
 
   # Mailserver for SMTP and IMAP
   smtp:
