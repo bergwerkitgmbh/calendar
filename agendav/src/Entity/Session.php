@@ -9,6 +9,8 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: SessionRepository::class)]
 class Session
 {
+    /* not implemented yet
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -78,4 +80,6 @@ class Session
 
         return $this;
     }
+
+    */
 }

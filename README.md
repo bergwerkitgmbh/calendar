@@ -70,7 +70,6 @@ To run the tests install hurl and run `tests/AgenDAV/hurl/hurl_it.sh`.
 | event.resize      | /events/resize    | POST   | EventController              |
 | event.delete      | /events/delete    | POST   | EventController              |
 | event.save        | /events/save      | POST   | EventController              |
-| principals.search | /principals       | GET    | tbd                          |
 | settings.js       | /jssettings       | GET    | JavaScriptSettingsController |
 | GET_keepalive     | /keepalive        | GET    | KeepAliveController          |
 
